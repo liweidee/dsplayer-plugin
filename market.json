@@ -2,7 +2,7 @@
   "logo": "icons/market.png",
   "name": "DsPlayer 官方插件市场",
   "desc": "官方维护的插件分发索引（docs/plugin/PLUGIN-MARKET-DESIGN.md §二 schema）",
-  "updatedAt": "2026-11-25",
+  "updatedAt": "2026-11-29",
   "plugins": [
     {
       "id": "mediaProxy",
@@ -632,14 +632,14 @@
       "id": "demo-sources",
       "name": "演示源包",
       "author": "hjdhnx",
-      "desc": "本地源码集合包（应用类）：整包按 DsPlayer 目录树解压——源文件落 sdcard/dsplayer/spider/。含 dr2/dr3/hipy/js 四类引擎源、html 七形态 Web 源（bilibili 完整版 / Web源演示教学 / 配置助手——壳内接口配置一键管理（内置常用猫源/接口清单，添加/应用并刷新/删除，需本体新增 ds.profiles 桥）/ 独狼影视聚合——6 站聚合的便携 WebHome 应用 / 歪比巴卜页面增强器 booster——wbbb1.web.json+wbbb1.js 成对分发 / fm 桥自验探针——fm-selftest.html 与 GM 包装层探针 gm-probe.web.json+gm-probe.js 成对 / 五子棋宝典——先手必胜冲四套娃修炼（自包含棋盘 + VCF 出题器，纯前端，浏览器/壳内通用））共 24 个文件；独狼源磁力集在安装「磁力播放」插件后推壳整表播放。",
-      "version": "1.2.13",
+      "desc": "本地源码集合包（应用类）：整包按 DsPlayer 目录树解压——源文件落 sdcard/dsplayer/spider/。含 dr2/dr3/hipy/js 四类引擎源（js/ 含 cat 生态源与「牛牛视频」——动态筛选示例源：home 不带静态筛选、分类第 1 页响应下发 filters，进分类后筛选面板即时补齐，需支持该特性的新版本体）、html 八形态 Web 源（bilibili 完整版 / Web源演示教学 / 配置助手——壳内接口配置一键管理（内置常用猫源/接口清单，添加/应用并刷新/删除，需本体新增 ds.profiles 桥）/ 独狼影视聚合——6 站聚合的便携 WebHome 应用 / 歪比巴卜页面增强器 booster——wbbb1.web.json+wbbb1.js 成对分发 / fm 桥自验探针——fm-selftest.html 与 GM 包装层探针 gm-probe.web.json+gm-probe.js 成对 / 五子棋宝典——先手必胜冲四套娃修炼（自包含棋盘 + VCF 出题器，纯前端，浏览器/壳内通用）/ 怀旧游戏——12 站 jar/NES 老游戏站书签导航（友链摸瓜验活收录，点卡片直达））共 26 个文件；独狼源磁力集在安装「磁力播放」插件后推壳整表播放。",
+      "version": "1.2.15",
       "type": "source",
       "category": "app",
-      "url": "packages/demo-sources-1.2.13.zip",
-      "size": 1237538,
-      "md5": "ba52fd3f509d04085586a39e3b041ea6",
-      "changelog": "1.2.13：新增「五子棋宝典」WEB 源——纯前端五子棋先手必胜修炼页：程序自动生成「必胜套娃」题目（保证黑棋存在连续冲四杀法链），你执黑每步必须做冲四，白棋被迫唯一应手；走错当场拦下（会算断链与白棋反杀）。含逐步示范、常驻提示、显示冲四点教学模式、落子动画与 PC 悬停预览，手机/PC/深色自适应，无外部依赖双击即玩。1.2.12：配置助手内置接口清单新增「嗷呜」jar 线路（https://9763.kstore.vip/aowu.json）；摸鱼/唐三/嗷呜三条 jar 线路在 1.1.6 + JAR 插件 1.1.0 真机通过（home/detail/play 或加固 payload 启动，具体见本体 v1.1.6 档案）。1.2.11：新增「配置助手」WEB 源——壳内接口配置（profile）可视化一键管理：列出当前配置（启用状态 / 猫源或接口标签 / 上次刷新时间），支持「应用并刷新」「刷新」「删除」；内置 9 条常用在线猫源/接口清单（摸鱼/唐三/嗷呜/牛二/豆儿/潇洒/Y佬/L佬/潇洒开源）一键添加并应用，也可手动填地址；URL 凭据显示打码。依赖本体新增的 ds.profiles 桥（旧版本体打开会提示升级）。1.2.10：独狼聚合源磁力推送放开——壳子装了「磁力播放」插件（fm.magnetReady / ds.env.magnet）时磁力集推壳子详情页整表播放（种子文件列表 / 边下边播），未装回落 fm.pan.play（IDM+）/剪贴板；夸克网盘恒复制链接。1.2.9：新增「独狼影视聚合」WEB 源——独播库/剧下饭/热播/TVB云播/pomo/喜马拉雅 6 站聚合的便携 WebHome 应用（页面自带搜索/详情/选集/听书播放）；配套本体 resolver 双契约（ep 对象 / URL 串入参、裸 URL 返回）后可在壳子详情页整表连播（独播库 HLS 与 TVB 线路真机验收）。pomo 为磁力，点集走下载器/剪贴板。1.2.8：百忙无果d3 详情页标题恒为「还没有收到任」根修——mgtv 改版后 HTML 选择器失效（.vt-txt 无匹配 → 标题抓空 → 兜底把页面模板文案 p:eq(0) 前 6 字当标题）；detail 改全 JSON 接口（episode/list + video/info）取值，不再依赖页面结构。1.2.7：央视频d3 代理播放提速——TS 段 base64 编码改走 qjs_ultra C 层 Uint8Array.toBase64（三级回退 toBase64→Buffer→纯 JS，逐字符一致），每段 370-520ms → 2-10ms，起播约省 1-2s（续播段数越多省得越多）；作为「源内重活先查宿主 C 能力」典型案例。1.2.6：新增 fm 桥自验探针——fm-selftest.html（打开自动跑 28 项 fm/ds API 自检表，结果打 console/logcat；group B 手点导航/播放类）+ gm-probe.web.json/.js（booster 语境 GM 包装层 8 项探针，与自验页同页合一）。配套本体 v0.9.9+ 的 fm 全量兼容（webhtv WebHome 对标：fm.vod/stat/ctrl/device/site/config/history/pan 降级/GM 包装层）。GM 探针源 api 为 Android 绝对路径 /storage/emulated/0/…（桌面端可按需手改）。",
+      "url": "packages/demo-sources-1.2.15.zip",
+      "size": 1295428,
+      "md5": "a9d9c2d55c29e28103a9963b6c9387e7",
+      "changelog": "1.2.15：新增「怀旧游戏」WEB 源——老游戏站书签导航页：收录 12 个 jar/NES 老游戏站（jvgm.cn / java.52emu.cn 两站为主，其余从两站友链顺藤摸瓜逐一验活收录：E简JAVA 档案、J2MECloud 分享站+网盘、Java游戏小站、jvgme、幻蓝小站、怀旧模拟机 NES 在线玩、EKA2L1 塞班模拟在线、老设备导航），按「收藏 / J2ME站 / 模拟器在线玩 / 资料导航」分组，卡片点开直达、单站复制与整表复制地址，手机/PC/深色自适应，改页面内 SITES 常量即可增删书签。1.2.14：新增「牛牛视频」JS 源——动态筛选首个示例源：home 不下发静态筛选，分类第 1 页响应携带 filters（排序/类型/地区/年份/状态五组），进入分类后筛选面板即时出现（需支持「分类筛选动态更新」的新版本体；旧版本体可正常浏览播放，仅无动态面板）。catvod-open 生态源，播放走 getProxy 本地代理通道（m3u8 现签防 403 / 短剧 ClearKey 直出或流式代理解密）。1.2.13：新增「五子棋宝典」WEB 源——纯前端五子棋先手必胜修炼页：程序自动生成「必胜套娃」题目（保证黑棋存在连续冲四杀法链），你执黑每步必须做冲四，白棋被迫唯一应手；走错当场拦下（会算断链与白棋反杀）。含逐步示范、常驻提示、显示冲四点教学模式、落子动画与 PC 悬停预览，手机/PC/深色自适应，无外部依赖双击即玩。1.2.12：配置助手内置接口清单新增「嗷呜」jar 线路（https://9763.kstore.vip/aowu.json）；摸鱼/唐三/嗷呜三条 jar 线路在 1.1.6 + JAR 插件 1.1.0 真机通过（home/detail/play 或加固 payload 启动，具体见本体 v1.1.6 档案）。1.2.11：新增「配置助手」WEB 源——壳内接口配置（profile）可视化一键管理：列出当前配置（启用状态 / 猫源或接口标签 / 上次刷新时间），支持「应用并刷新」「刷新」「删除」；内置 9 条常用在线猫源/接口清单（摸鱼/唐三/嗷呜/牛二/豆儿/潇洒/Y佬/L佬/潇洒开源）一键添加并应用，也可手动填地址；URL 凭据显示打码。依赖本体新增的 ds.profiles 桥（旧版本体打开会提示升级）。1.2.10：独狼聚合源磁力推送放开——壳子装了「磁力播放」插件（fm.magnetReady / ds.env.magnet）时磁力集推壳子详情页整表播放（种子文件列表 / 边下边播），未装回落 fm.pan.play（IDM+）/剪贴板；夸克网盘恒复制链接。1.2.9：新增「独狼影视聚合」WEB 源——独播库/剧下饭/热播/TVB云播/pomo/喜马拉雅 6 站聚合的便携 WebHome 应用（页面自带搜索/详情/选集/听书播放）；配套本体 resolver 双契约（ep 对象 / URL 串入参、裸 URL 返回）后可在壳子详情页整表连播（独播库 HLS 与 TVB 线路真机验收）。pomo 为磁力，点集走下载器/剪贴板。1.2.8：百忙无果d3 详情页标题恒为「还没有收到任」根修——mgtv 改版后 HTML 选择器失效（.vt-txt 无匹配 → 标题抓空 → 兜底把页面模板文案 p:eq(0) 前 6 字当标题）；detail 改全 JSON 接口（episode/list + video/info）取值，不再依赖页面结构。1.2.7：央视频d3 代理播放提速——TS 段 base64 编码改走 qjs_ultra C 层 Uint8Array.toBase64（三级回退 toBase64→Buffer→纯 JS，逐字符一致），每段 370-520ms → 2-10ms，起播约省 1-2s（续播段数越多省得越多）；作为「源内重活先查宿主 C 能力」典型案例。1.2.6：新增 fm 桥自验探针——fm-selftest.html（打开自动跑 28 项 fm/ds API 自检表，结果打 console/logcat；group B 手点导航/播放类）+ gm-probe.web.json/.js（booster 语境 GM 包装层 8 项探针，与自验页同页合一）。配套本体 v0.9.9+ 的 fm 全量兼容（webhtv WebHome 对标：fm.vod/stat/ctrl/device/site/config/history/pan 降级/GM 包装层）。GM 探针源 api 为 Android 绝对路径 /storage/emulated/0/…（桌面端可按需手改）。",
       "tags": [
         "本地源",
         "应用"
@@ -1143,6 +1143,189 @@
       ],
       "minApp": "1.1.8",
       "category": "env"
+    },
+    {
+      "id": "j2me-loader",
+      "name": "J2ME Loader",
+      "author": "nikita36078",
+      "desc": "Android 平台 J2ME（Java ME）模拟器（独立桌面应用，Apache-2.0 开源）：在手机上运行 JAR/JAD 格式的 Java 小游戏与小程序，支持虚拟键盘、屏幕缩放、多实例、蓝牙等。与 DsPlayer 无进程耦合，纯第三方应用直装（声明 pkg 包名，可感知系统侧卸载）。",
+      "version": "1.9.0",
+      "type": "apk",
+      "category": "app",
+      "pkg": "ru.playsoftware.j2meloader",
+      "size": 11291311,
+      "url": "packages/j2me-loader-1.9.0.apk",
+      "icon": "icons/j2me-loader.png",
+      "tags": [
+        "工具",
+        "应用"
+      ],
+      "md5": "310ac060fdc1d8af378c0fc616ba1eab",
+      "changelog": "首录：J2ME Loader 1.9.0-open（versionCode 102，包名 ru.playsoftware.j2meloader，上游 nikita36078/J2ME-Loader，Apache-2.0 允许再分发）。全 ABI（arm64-v8a/armeabi-v7a/x86/x86_64），包体 11.3MB 走 packages/ 常规分发；sha256 与上游 Release 资产 digest 一致（32f0cf81…c85c96）。",
+      "abis": [
+        "arm64-v8a",
+        "armeabi-v7a",
+        "x86_64",
+        "x86"
+      ],
+      "platforms": [
+        "android"
+      ]
+    },
+    {
+      "id": "nostalgia-nes",
+      "name": "FCEmu NES 模拟器",
+      "author": "huzongyao",
+      "desc": "Android 平台 FC/NES 红白机模拟器（独立桌面应用，上游 NostalgiaLite 的 appnes 形态）：运行 .nes/.fc ROM，支持虚拟手柄、蓝牙手柄、金手指、存档/读档、快速存档与加速。与 DsPlayer 无进程耦合，纯第三方应用直装（声明 pkg 包名，可感知系统侧卸载）。",
+      "version": "1.5.1",
+      "type": "apk",
+      "category": "app",
+      "pkg": "nostalgia.appnes",
+      "size": 4127932,
+      "url": "packages/nostalgia-nes-1.5.1.apk",
+      "icon": "icons/nostalgia-nes.png",
+      "tags": [
+        "工具",
+        "应用"
+      ],
+      "md5": "f5365bc657297c0f20433c3081f4fcf9",
+      "changelog": "首录：FCEmu 1.5.1（versionCode 1501，包名 nostalgia.appnes，上游 huzongyao/NostalgiaLite v1.5.1 的 appnes 资产；上游仓库开源但未声明 LICENSE，存档分发、版权归上游）。ABI 三档（arm64-v8a/armeabi-v7a/x86，无 x86_64），包体 4.1MB 走 packages/ 常规分发；sha256 与上游 Release 资产 digest 一致（c6d54843…b11eae）。",
+      "abis": [
+        "arm64-v8a",
+        "armeabi-v7a",
+        "x86"
+      ],
+      "platforms": [
+        "android"
+      ]
+    },
+    {
+      "id": "nesemu-cn",
+      "name": "NES.emu 汉化版",
+      "author": "Robert Broglia（原作）· 汉化佚名",
+      "desc": "高精度 FC/NES 红白机模拟器 NES.emu（Imagine 引擎）的中文汉化版（独立桌面应用）：精确模拟、存档/读档、金手指、蓝牙手柄、快进慢放。汉化源头已失传（无上游可考），本条目为存档收录；原软件版权归 Robert Broglia / plusalpha，仅供个人学习存档使用。与 DsPlayer 无进程耦合，纯第三方应用直装（声明 pkg 包名，可感知系统侧卸载）。",
+      "version": "1.5.56",
+      "type": "apk",
+      "category": "app",
+      "pkg": "com.explusalpha.NesEmu",
+      "size": 4142718,
+      "url": "packages/nesemu-cn-1.5.56.apk",
+      "icon": "icons/nesemu-cn.png",
+      "tags": [
+        "工具",
+        "应用"
+      ],
+      "md5": "0f8f8eae9db84e966cc7f1bb19c2a557",
+      "changelog": "首录：NES.emu 汉化版 1.5.56（versionCode 16010556，包名 com.explusalpha.NesEmu，原作 Robert Broglia 的 Imagine 引擎商业模拟器，汉化修改版、汉化源头已失传；存档收录，版权归原作，个人学习用途）。全四 ABI（arm64-v8a/armeabi-v7a/x86/x86_64），minSdk 9 兼容极老设备，包体 4.1MB 走 packages/ 常规分发。本地文件入库，无上游 Release 可对账（md5 见索引）。",
+      "abis": [
+        "arm64-v8a",
+        "armeabi-v7a",
+        "x86_64",
+        "x86"
+      ],
+      "platforms": [
+        "android"
+      ]
+    },
+    {
+      "id": "jl-mod",
+      "name": "JL-Mod（J2ME 3D 增强版）",
+      "author": "woesss",
+      "desc": "J2ME Loader 的活跃增强分支（独立桌面应用，Apache-2.0 开源）：在原版基础上新增 M3G/JSR-184 3D 游戏渲染、OpenGL 支持等大量改进，可玩 3D Java 游戏；包名与原版不同、可共存互不干扰。与 DsPlayer 无进程耦合，纯第三方应用直装（声明 pkg 包名，可感知系统侧卸载）。",
+      "version": "0.87.1",
+      "type": "apk",
+      "category": "app",
+      "pkg": "ru.woesss.j2meloader",
+      "size": 10202187,
+      "url": "packages/jl-mod-0.87.1-universal.apk",
+      "icon": "icons/jl-mod.png",
+      "tags": [
+        "工具",
+        "应用"
+      ],
+      "md5": "272e0f0af5489cb5c54911c10da145b2",
+      "changelog": "首录：JL-Mod continuous 构建 0.87.1-260411-f723a19（versionCode 48，包名 ru.woesss.j2meloader，上游 woesss/JL-Mod＝J2ME Loader 非官方活跃分支，Apache-2.0 允许再分发；取 continuous 滚动线 2026-04-11 构建，比 2024-07 的 stable 0.87.1 新）。universal 包全四 ABI（arm64-v8a/armeabi-v7a/x86/x86_64），包体 10.2MB 走 packages/ 常规分发；sha256 与上游 Release 资产 digest 一致（160f8f77…f09cc5）。",
+      "abis": [
+        "arm64-v8a",
+        "armeabi-v7a",
+        "x86_64",
+        "x86"
+      ],
+      "platforms": [
+        "android"
+      ]
+    },
+    {
+      "id": "lemuroid",
+      "name": "Lemuroid 全平台模拟器",
+      "author": "Swordfish90",
+      "desc": "开源全能模拟器前端（独立桌面应用，GPL-3.0，基于 Libretro 内核聚合）：一个应用通玩 FC/NES、SFC、GB/GBC/GBA、MD、NDS、PSP、PS1、N64 等数十种平台，自动识别 ROM、统一手柄映射与即时存档。自带 Android TV 形态，电视盒子遥控可用。与 DsPlayer 无进程耦合，纯第三方应用直装（声明 pkg 包名，可感知系统侧卸载）。",
+      "version": "1.17.0",
+      "type": "apk",
+      "category": "app",
+      "pkg": "com.swordfish.lemuroid",
+      "size": 11985230,
+      "url": "packages/lemuroid-1.17.0.apk",
+      "icon": "icons/lemuroid.png",
+      "tags": [
+        "工具",
+        "应用"
+      ],
+      "md5": "85d3670906a2c21620801a4b2341288b",
+      "changelog": "首录：Lemuroid 1.17.0（versionCode 252，包名 com.swordfish.lemuroid，上游 Swordfish90/Lemuroid，GPL-3.0 允许再分发、源码见上游仓库）。free-dynamic 官方发布资产，全四 ABI（arm64-v8a/armeabi-v7a/x86/x86_64），自带 leanback TV 形态；包体 12MB 走 packages/ 常规分发；sha256 与上游 Release 资产 digest 一致（d44cfa0c…d88e51）。",
+      "abis": [
+        "arm64-v8a",
+        "armeabi-v7a",
+        "x86_64",
+        "x86"
+      ],
+      "platforms": [
+        "android"
+      ]
+    },
+    {
+      "id": "nes-games",
+      "name": "NES 经典游戏合集",
+      "author": "hjdhnx",
+      "desc": "FC/NES 游戏资源包（应用类）：285 款去重经典游戏 ROM，按类型分 11 个目录（角色/智力/桌面/射击/动作/格斗/竞速/冒险/音乐/其它/合集）。安装后自动落 /sdcard/dsplayer/game/nes/，可直接被 FCEmu、NES.emu、Lemuroid 等模拟器扫描游玩（模拟器内把 ROM 路径指到该目录即可）。需本体 ≥0.9.7（target=dsplayer 目录树解压）。游戏文件来自网络收集存档，版权归原作者。Windows 桌面端落 appSupport/sdcard/dsplayer/game/nes/。",
+      "version": "1.0.0",
+      "type": "source",
+      "category": "app",
+      "size": 36618731,
+      "url": "packages/nes-games-1.0.0.zip",
+      "icon": "icons/nes-games.png",
+      "tags": [
+        "游戏",
+        "应用"
+      ],
+      "md5": "cdee00d0fe5b635a12b628d2c7ce3a34",
+      "changelog": "首录：285 款去重 FC/NES 游戏 ROM（来源：fcgame.zip 170合一合集 + rom-nes.7z 分类 ROM 库两包合并，内容级 md5 去重 433→285，剔除存档/快照垃圾文件，按类型 11 目录组织）。包形态 = source 资源包（source.json target=dsplayer），安装即落 sdcard/dsplayer/game/nes/，卸载可经「导入管理」反向清理。素材为网络收集存档，版权归各游戏厂商。",
+      "platforms": [
+        "android",
+        "win32"
+      ]
+    },
+    {
+      "id": "j2me-games",
+      "name": "J2ME 经典游戏合集",
+      "author": "hjdhnx",
+      "desc": "J2ME（Java 手机）游戏资源包（应用类）：18 款经典诺基亚时代游戏（跑跑卡丁车、涂鸦跳跃、百战天虫2、神庙逃亡2、倚天屠龙、武林传、宠物王国、DNF 同人等）。安装后自动落 /sdcard/dsplayer/game/j2me/，配 J2ME Loader 或 JL-Mod 模拟器游玩（模拟器内把游戏目录指到该路径即可）。已剔除非游戏工具（浏览器/阅读器/模拟器）与存档垃圾，乱码文件名已按 manifest 修复（跑跑卡丁车/地下城勇士之天帷巨兽）。需本体 ≥0.9.7。素材来自网络收集存档，版权归原作者。Windows 桌面端落 appSupport/sdcard/dsplayer/game/j2me/。",
+      "version": "1.0.0",
+      "type": "source",
+      "category": "app",
+      "size": 16977345,
+      "url": "packages/j2me-games-1.0.0.zip",
+      "icon": "icons/j2me-games.png",
+      "tags": [
+        "游戏",
+        "应用"
+      ],
+      "md5": "b2458d284eda3bbf7b4b65a6c7f475ca",
+      "changelog": "首录：18 款去重 J2ME 游戏（来源：j2megame.zip，22 jar 内容级 md5 去重无重复；剔 UC/欧朋浏览器、Anyview 阅读器、Nescube 模拟器等非游戏工具与下载站说明 txt；PPKDCDCB_N73/dxctwjs_w958c 两乱码名经 MANIFEST.MF 查明修复为跑跑卡丁车/地下城勇士之天帷巨兽）。包形态 = source 资源包（source.json target=dsplayer），安装即落 sdcard/dsplayer/game/j2me/。素材为网络收集存档，版权归各游戏厂商。",
+      "platforms": [
+        "android",
+        "win32"
+      ]
     }
   ]
 }

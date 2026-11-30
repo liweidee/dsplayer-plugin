@@ -1,8 +1,8 @@
 # dsplayer-plugin
 
-DsPlayer 插件官方市场仓库：`market.json` 为市场索引（在线安装入口），`packages/` 存放插件包，`icons/` 存放条目图标。
+DsPlayer 插件官方市场仓库：`market.json` 为市场索引（在线安装入口），`packages/` 存放插件包，`icons/` 存放条目图标。第三方应用的原始出处与取样版本见 [UPSTREAMS.md](UPSTREAMS.md)（上架第三方条目须同步补表）。
 
-## 当前收录（51 个条目 = 环境 30 + 应用 21）
+## 当前收录（58 个条目 = 环境 30 + 应用 28）
 
 条目带 `category` 字段（2026-09-20 起）：`env`=环境（引擎/运行时，给壳子供能力，默认归类）；`app`=应用（面向完整使用场景：整合包、直播源包、服务包）。市场内按类别过滤，默认展示「环境」。
 
@@ -57,7 +57,7 @@ DsPlayer 插件官方市场仓库：`market.json` 为市场索引（在线安装
 | 弹幕 API 服务 | `danmu-api` | 1.0.1 | **server**（服务包；platforms=android+win32） | `packages/danmu-1.0.1.zip` |
 | EPG 节目单服务 | `epg-tool` | 1.0.0 | **server**（服务包；runtime=php，需先装 php 运行时插件；platforms=android） | `packages/epg-tool-1.0.0.zip` |
 | Edge 朗读 TTS 服务 | `ra-tts` | 0.1.3 | **server**（服务包；需先装 nodejs 运行时插件（Windows 侧 nodejs-win）；微软 318 音色，端口 38080，供阅读网络朗读音色包消费；platforms=android+win32） | `packages/ra-tts-0.1.3.zip` |
-| 演示源包 | `demo-sources` | 1.2.13 | **source**（源码包；platforms=android+win32；html/ 含 bilibili 完整源 + Web 源演示 + 配置助手（壳内接口配置一键管理，内置清单新增嗷呜 jar 线路，需本体 ds.profiles 桥）+ 独狼影视聚合（6 站聚合便携 WebHome 应用，装磁力插件后磁力集推壳播放）+ 歪比巴卜 booster + fm 桥自验探针（fm-selftest.html / gm-probe.web.json+js）+ 五子棋宝典（先手必胜冲四套娃修炼，纯前端，双击即玩）——需本体 ≥0.9.7） | `packages/demo-sources-1.2.13.zip` |
+| 演示源包 | `demo-sources` | 1.2.15 | **source**（源码包；platforms=android+win32；js/ 含「牛牛视频」——**动态筛选示例源**：home 不带静态筛选、分类第 1 页响应下发 filters，进分类后筛选面板即时补齐（需支持该特性的新版本体，旧版本体可正常播放仅无动态面板）；html/ 含 bilibili 完整源 + Web 源演示 + 配置助手（壳内接口配置一键管理，内置清单含嗷呜 jar 线路，需本体 ds.profiles 桥）+ 独狼影视聚合（6 站聚合便携 WebHome 应用，装磁力插件后磁力集推壳播放）+ 歪比巴卜 booster + fm 桥自验探针（fm-selftest.html / gm-probe.web.json+js）+ 五子棋宝典（先手必胜冲四套娃修炼，纯前端，双击即玩）+ **怀旧游戏（新增 1.2.15：12 站 jar/NES 老游戏站书签导航，jvgm/52emu 两站友链摸瓜验活收录，点卡片直达/一键复制地址）**——需本体 ≥0.9.7） | `packages/demo-sources-1.2.15.zip` |
 | Web 规则源包 | `web-rules` | 1.0.0 | **source**（源码包；platforms=android+win32；`spider/html/` 10 个单文件 Web 源 + `ui/` 目录包源（23 套全源浏览皮肤 + 音乐播放器，入口 index.html 选择界面；目录含 index.html 自动成源、无需 UI.json；皮肤首次进入手贴 MCP token） | `packages/web-rules-1.0.0.zip` |
 | catLib 引擎库包 | `catlib` | 1.0.1 | **source**（源码包；引擎库；platforms=android+win32；1.0.1 修复 zip 条目多带 payload/ 前缀致库文件落错目录） | `packages/catlib-1.0.1.zip` |
 | IDM+ 下载器（1DM+） | `idmplus` | 18.2 | **apk**（系统安装；Release 分发；platforms=android） | `idmplus-18.2-CN.apk` |
@@ -72,6 +72,13 @@ DsPlayer 插件官方市场仓库：`market.json` 为市场索引（在线安装
 | FileBrowser 文件管理器（32 位设备） | `filebrowser-arm32` | 2.63.25 | import（zip；platforms=android；abis=armeabi-v7a，独立版本线） | `packages/filebrowser-arm32-2.63.25.zip` |
 | Clash Meta 代理内核 | `clash-meta` | 1.19.32 | import（zip；binary 运行时服务；platforms=android） | `packages/clash-meta-1.19.32.zip` |
 | Docker 虚拟机（QEMU/arm64） | `docker-vm` | 1.1.1 | **apk**（系统安装；独立 VM 应用 applicationId `com.dsplayer.vm`；platforms=android，abis=arm64-v8a）**大体积走 GitHub Release 分发** | `docker-vm-1.1.1.apk`（[Release](https://github.com/hjdhnx/dsplayer-plugin/releases/download/docker-vm-1.1.1/docker-vm-1.1.1.apk)） |
+| J2ME Loader | `j2me-loader` | 1.9.0 | **apk**（系统安装；J2ME（Java ME）模拟器，JAR/JAD 小游戏运行器，上游 nikita36078/J2ME-Loader Apache-2.0 允许再分发；platforms=android，abis=全四 ABI） | `packages/j2me-loader-1.9.0.apk` |
+| FCEmu NES 模拟器 | `nostalgia-nes` | 1.5.1 | **apk**（系统安装；FC/NES 红白机模拟器，上游 huzongyao/NostalgiaLite v1.5.1 的 appnes（仓库开源、未声明 LICENSE，存档分发版权归上游）；platforms=android，abis=arm64-v8a+armeabi-v7a+x86） | `packages/nostalgia-nes-1.5.1.apk` |
+| NES.emu 汉化版 | `nesemu-cn` | 1.5.56 | **apk**（系统安装；Imagine 引擎高精度 FC/NES 模拟器中文汉化版，汉化源头已失传、存档收录（原作 Robert Broglia/plusalpha 商业软件，版权归原作，个人学习用途）；platforms=android，abis=全四 ABI） | `packages/nesemu-cn-1.5.56.apk` |
+| JL-Mod（J2ME 3D 增强版） | `jl-mod` | 0.87.1 | **apk**（系统安装；J2ME Loader 活跃增强分支，M3G/JSR-184 3D 游戏渲染，包名与原版不同可共存，上游 woesss/JL-Mod Apache-2.0，取 continuous 2026-04-11 构建 universal 包；platforms=android，abis=全四 ABI） | `packages/jl-mod-0.87.1-universal.apk` |
+| Lemuroid 全平台模拟器 | `lemuroid` | 1.17.0 | **apk**（系统安装；Libretro 全能模拟器前端，FC/SFC/GBA/NDS/PSP/PS1 等数十平台，自带 Android TV 形态，上游 Swordfish90/Lemuroid GPL-3.0 允许再分发；platforms=android，abis=全四 ABI） | `packages/lemuroid-1.17.0.apk` |
+| NES 经典游戏合集 | `nes-games` | 1.0.0 | **source**（资源包；source.json target=dsplayer，安装即落 /sdcard/dsplayer/game/nes/，285 款去重 ROM 按类型 11 目录，配 FCEmu/NES.emu/Lemuroid 游玩，需本体 ≥0.9.7；素材网络收集存档版权归原作者；platforms=android+win32） | `packages/nes-games-1.0.0.zip` |
+| J2ME 经典游戏合集 | `j2me-games` | 1.0.0 | **source**（资源包；source.json target=dsplayer，安装即落 /sdcard/dsplayer/game/j2me/，18 款经典诺基亚时代游戏，配 J2ME Loader/JL-Mod 游玩，已剔非游戏工具、乱码名按 manifest 修复，需本体 ≥0.9.7；素材网络收集存档版权归原作者；platforms=android+win32） | `packages/j2me-games-1.0.0.zip` |
 
 ### 引擎类条目版本要点
 
