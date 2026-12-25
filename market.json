@@ -2,24 +2,24 @@
   "logo": "icons/market.png",
   "name": "DsPlayer 官方插件市场",
   "desc": "官方维护的插件分发索引（docs/plugin/PLUGIN-MARKET-DESIGN.md §二 schema）",
-  "updatedAt": "2026-12-12T01:23:00+08:00",
+  "updatedAt": "2026-12-25T13:10:00+08:00",
   "plugins": [
     {
       "id": "mediaProxy",
       "name": "媒体代理服务",
       "author": "hjdhnx",
-      "desc": "Go 媒体代理服务（leader-follower 流式分段引擎，秒级起播，支持 Range/拖动）。以子进程方式运行，配置启动参数与环境变量后由宿主拉起。",
-      "version": "1.2.2",
+      "desc": "Go 媒体代理服务，支持 HTTP Range 与流式分段，可由 DsPlayer 作为子进程启动。",
+      "version": "1.2.5",
       "type": "import",
-      "size": 2034189,
-      "url": "packages/mediaProxy-1.2.2.zip",
+      "size": 3001010,
+      "url": "packages/mediaProxy-1.2.5.zip",
       "icon": "icons/mediaProxy.png",
       "tags": [
         "网络",
         "服务"
       ],
-      "changelog": "v1.2.2：单平台拆包——本条目改为只面向 Android，包内仅含 Android 二进制（与 1.2.1 完全相同，同源同 md5），瘦身约 2.4MB；Windows 用户请安装新条目「媒体代理服务（Windows）」（mediaProxy-win）。已装 1.2.1 的 Android 用户常规更新即可，二进制与行为零变化。",
-      "md5": "cd20bd32fb9e7b2c41cb6a82872fce7d",
+      "changelog": "v1.2.5：改用 Android 系统 DNS，修复回源域名解析失败导致外置 Go 回退普通网盘的问题；HTTPS 和地址安全校验不变。v1.2.4：新增新版 DsPlayer 网盘受管播放会话，保留旧服务接口。",
+      "md5": "bcaa87b6fa7ecc188b8ecf33cb1b1f22",
       "platforms": [
         "android"
       ],
@@ -29,23 +29,70 @@
       "id": "mediaProxy-win",
       "name": "媒体代理服务（Windows）",
       "author": "hjdhnx",
-      "desc": "Go 媒体代理服务（leader-follower 流式分段引擎，秒级起播，支持 Range/拖动）。以子进程方式运行，配置启动参数与环境变量后由宿主拉起。",
-      "version": "1.0.0",
+      "desc": "Go 媒体代理服务，支持 HTTP Range 与流式分段，可由 DsPlayer 作为子进程启动。",
+      "version": "1.0.2",
       "type": "import",
-      "size": 2384189,
-      "url": "packages/mediaProxy-win-1.0.0.zip",
+      "size": 3224275,
+      "url": "packages/mediaProxy-win-1.0.2.zip",
       "icon": "icons/mediaProxy.png",
       "tags": [
         "网络",
         "服务"
       ],
-      "changelog": "首发：从 mediaProxy 1.2.1 合包拆出的 Windows 独立条目——win 二进制与 1.2.1 完全相同（同源同 md5），包内不再携带 Android 二进制。此前在 PC 已装 1.2.1 合包的可继续使用（已装条目豁免显示），换装本条目与否自行决定，不做自动迁移。默认端口 5575（插件卡可改）。",
-      "md5": "ca204b4ae69bb9e66fd84d550a5fdb24",
+      "changelog": "v1.0.2：同步 Android 版，支持新版 DsPlayer 的网盘外部 Go 加速；普通文件使用受管本机播放会话，按设置分段并发。旧版 DsPlayer 和原服务接口保持兼容。v1.0.1：首批媒体数据及时输出，并加强分段数据连续性。",
+      "md5": "b9d23d51b974ef977c4ebfcd87ce34e6",
       "platforms": [
         "win32"
       ],
       "minApp": "0.9.4",
       "category": "env"
+    },
+    {
+      "id": "mediaProxy-1.2.4-legacy",
+      "name": "媒体代理服务（1.2.4 回滚备用）",
+      "author": "hjdhnx",
+      "desc": "Android 版媒体代理服务 1.2.4，仅供回滚，不在市场展示。",
+      "version": "1.2.4",
+      "type": "import",
+      "size": 2858334,
+      "url": "packages/mediaProxy-1.2.4.zip",
+      "icon": "icons/mediaProxy.png",
+      "tags": [
+        "网络",
+        "服务"
+      ],
+      "changelog": "v1.2.4：新增受管播放会话；在部分 Android 环境无法解析回源域名。",
+      "md5": "c1d1586b7061efc1d2363475e11f3001",
+      "platforms": [
+        "android"
+      ],
+      "category": "env",
+      "delisted": true,
+      "delistedNote": "回滚备用：保留原包路径和内容，不展示、不参与更新检查。正常请使用 mediaProxy 条目。"
+    },
+    {
+      "id": "mediaProxy-win-1.0.1-legacy",
+      "name": "媒体代理服务（Windows，1.0.1 回滚备用）",
+      "author": "hjdhnx",
+      "desc": "Windows 版媒体代理服务 1.0.1，仅供回滚，不在市场展示。",
+      "version": "1.0.1",
+      "type": "import",
+      "size": 2379913,
+      "url": "packages/mediaProxy-win-1.0.1.zip",
+      "icon": "icons/mediaProxy.png",
+      "tags": [
+        "网络",
+        "服务"
+      ],
+      "changelog": "v1.0.1：首批媒体数据及时输出，并加强分段数据连续性。",
+      "md5": "2d9e4dbed74ee1044aaddcf5b6f6ad5e",
+      "platforms": [
+        "win32"
+      ],
+      "minApp": "0.9.4",
+      "category": "env",
+      "delisted": true,
+      "delistedNote": "回滚备用：保留原包路径和内容，不展示、不参与更新检查。正常请使用 mediaProxy-win 条目。"
     },
     {
       "id": "nodejs",
@@ -203,18 +250,18 @@
       "id": "python-win",
       "name": "Python 运行时（Windows）",
       "author": "hjdhnx",
-      "desc": "Python 3.12 运行时（Windows x64 官方 embeddable 发行版 3.12.10 + 预置 pip 与爬虫依赖 requests/lxml/pycryptodome/pyquery/bs4/jsonpath/json5/jinja2/cachetools）：PC 端 hipy/py 源本地执行引擎（常驻 worker 复用移动端同款引擎，init 带缓存），兼作 PyT4 服务、drpys 服务端（PYTHON_PATH）与编程调试通道。插件卡「依赖管理」支持 pip 安装/卸载（走 python -m pip）。",
-      "version": "1.2.2",
+      "desc": "Python 3.12 运行时（Windows x64 官方 embeddable 发行版 3.12.10 + 预置 pip 与爬虫依赖 requests/lxml/pycryptodome/pyquery/bs4/jsonpath/json5/jinja2/cachetools）：PC 端 hipy/py 源本地执行引擎（常驻 worker 复用移动端同款引擎，init 带缓存），兼作 PyT4 服务、drpys 服务端（PYTHON_PATH）与编程调试通道。插件卡「依赖管理」支持 pip 安装/卸载（走 python -m pip）。模拟 /sdcard 需要含该能力的 Windows 本体；仅更新插件不会在现有 v1.3.9 上启用映射。",
+      "version": "1.2.3",
       "type": "import",
-      "size": 27520716,
-      "url": "packages/python-win-1.2.2.zip",
+      "size": 27499597,
+      "url": "packages/python-win-1.2.3.zip",
       "icon": "icons/python.png",
       "tags": [
         "运行时",
         "服务"
       ],
-      "changelog": "v1.2.2：兼容性升级（纯增量，旧写法的 py 源零影响）——注入 FongMi/TVBox 宿主对象 self.net（req/json/map/cached）与 self.local（get/set）：此前依赖这两个对象的三类直播聚合源调用抛 AttributeError 被源自身 except 吞成空数据，表现为「源能加载但首页/分类/详情全空」。另修 t4_api 回填对 __slots__/只读 property 源的装载失败（只降级不阻断）。v1.2.1：引擎同步移动端 1.2.1 性能重构——读方法（home/category/search/detail）绕实例锁并发执行（切分类立即响应）；热路径零锁化（每调用 INFO 日志/实例键 sha256/全局锁×3/O(n) LRU 遍历全部消除）；PC 侧独有优化：worker 源文件三次 stat 探测改 dict 缓存、每请求 stdout 日志静音、Dart 端 HTTP keep-alive 连接复用（此前每调用新建 TCP）。v1.1.2：引擎同步 1.1.6——T3 桩代理地址跨源污染根修。v1.1.1：引擎同步 1.1.5——localProxy 槽文件大载荷直传根修；worker /ping 新增 engine_md5 引擎指纹（插件升级后残留旧 worker 不再被收养复用）。v1.1.0：新增 PC 端 py 源本地执行 worker。v1.0.0：首发。需 DsPlayer 0.9.4+（PC 插件中心 + win32 平台键）。",
-      "md5": "6a4878be4e8fb9a48423e0ff5bb02980",
+      "changelog": "v1.2.3：更新爬虫 worker，配合新版 Windows 本体启用模拟 /sdcard 映射与防误删保护；现有 v1.3.9 没有本体接线，更新插件后仍可运行普通源，但不会启用映射。CPython 与预装依赖不变。v1.2.2：兼容性升级（纯增量，旧写法的 py 源零影响）——注入 FongMi/TVBox 宿主对象 self.net（req/json/map/cached）与 self.local（get/set）：此前依赖这两个对象的三类直播聚合源调用抛 AttributeError 被源自身 except 吞成空数据，表现为「源能加载但首页/分类/详情全空」。另修 t4_api 回填对 __slots__/只读 property 源的装载失败（只降级不阻断）。v1.2.1：引擎同步移动端 1.2.1 性能重构——读方法（home/category/search/detail）绕实例锁并发执行（切分类立即响应）；热路径零锁化（每调用 INFO 日志/实例键 sha256/全局锁×3/O(n) LRU 遍历全部消除）；PC 侧独有优化：worker 源文件三次 stat 探测改 dict 缓存、每请求 stdout 日志静音、Dart 端 HTTP keep-alive 连接复用（此前每调用新建 TCP）。v1.1.2：引擎同步 1.1.6——T3 桩代理地址跨源污染根修。v1.1.1：引擎同步 1.1.5——localProxy 槽文件大载荷直传根修；worker /ping 新增 engine_md5 引擎指纹（插件升级后残留旧 worker 不再被收养复用）。v1.1.0：新增 PC 端 py 源本地执行 worker。v1.0.0：首发。需 DsPlayer 0.9.4+（PC 插件中心 + win32 平台键）。",
+      "md5": "74d321e6a9b967a8ff4d6a383dacb9dc",
       "platforms": [
         "win32"
       ],
@@ -364,17 +411,17 @@
       "name": "IJK 播放内核",
       "author": "hjdhnx",
       "desc": "IJKPlayer 播放内核插件（CarGuo 修正版 ijkplayer，FFmpeg 全协议 + MediaCodec 硬解 + HTTPS/16K page size + bytevc2 私有编码软解）。安装后在设置「播放器内核」或播放器底栏切换 IJK；与 Exo/MPV 三内核任切。v1.1.0 起支持刷剧无缝切集（双播放器预载，需 DsPlayer 1.2.1+）。桥接式插件（必须 APK 安装，不支持 zip 导入）。",
-      "version": "1.1.0",
+      "version": "1.1.2",
       "type": "apk",
-      "size": 4233188,
-      "url": "packages/ijk-1.1.0.apk",
+      "size": 4234008,
+      "url": "packages/ijk-1.1.2.apk",
       "icon": "icons/ijk.png",
       "tags": [
         "内核"
       ],
-      "md5": "ba46bd2ea46c6108d6bd28d71e18f30c",
+      "md5": "e0b1ddc74fe4b6f357201c1c71fe3d68",
       "category": "env",
-      "changelog": "v1.1.0：无缝换集（2026-11-23）——IKernelBridge 接口增 prepareNext/commitPrepared/releasePrepared 三方法（只增不改）：备用 IjkMediaPlayer + 备用 Surface 静音预热首帧后暂停，commit 时与主实例对调，刷剧上下滑换集不再重建解码器（无黑窗/无转圈）。旧宿主不调新方法完全兼容；旧插件无新方法时新宿主经反射探测自动降级（无缝开关不显示）。无缝能力需 DsPlayer 1.2.2+（1.2.1 及更早装本插件仅常规播放，无副作用）。v1.0.6：桥协议扩展——options 新增 extraOptions 保留键（[{category,name,value}] 列表按 category 逐项 setOption），承接接口配置「ijk」选项层与全局附加选项（站点 ijk 层优先；需本体侧配套版本，旧宿主不带此键零影响，向后兼容）。v1.0.5：硬解实况误显示修复——首帧渲染时点复核上报（prepared 早报可能停在未协商初值）。v1.0.4：解码器实况上报——decoder 事件（vdec/vimpl），宿主三点面板「解码方式」显示硬解/软解实况（与 Exo/MPV 对齐）。v1.0.3：双修——①硬解恒软解根修：mediacodec-default_name 判定链首项显式设置 + mediacodec 系 option PLAYER/CODEC 双字典写（此前 720p 软解 CPU 102%，现 64%）；②自编 libijkffmpeg.so 带 bytevc2 软解（B 站 bv2C 私有编码，随包 libbyteVC2dec 0.9.7.1；openssl 静态内嵌直连原始链接）——真机播 bv2C 测试片出帧正常，logcat 铁证 VideoCodec: avcodec, bytevc2。v1.0.2：直播协议白名单修复（rtmp 系放行）。",
+      "changelog": "v1.1.2：修复无缝换集预载实例未默认关闭内嵌字幕的问题，避免换集后与外挂字幕双显；仍可手动选择内嵌字幕轨。v1.1.1：内嵌字幕轨——轨道枚举/切换（getTracks/selectTrack，旧宿主自动跳过）+ 内嵌字幕 cue 直通（timedText 事件 → Dart 自绘层）；起播默认关闭内嵌字幕（防与外挂双显）。v1.1.0：无缝换集（双实例预载首帧后对调）。需 DsPlayer 1.2.2+。",
       "platforms": [
         "android"
       ]
@@ -384,17 +431,17 @@
       "name": "IJK 播放内核（32 位设备）",
       "author": "hjdhnx",
       "desc": "IJKPlayer 播放内核的 32 位（armeabi-v7a）构建（CarGuo 修正版，FFmpeg 全协议 + MediaCodec 硬解）。安装后在设置「播放器内核」或播放器底栏切换 IJK；与 Exo/MPV 三内核任切。v1.1.0 起支持刷剧无缝切集（代码与 64 位线同源同能力，需 DsPlayer 1.2.2+）。桥接式插件必须 APK 安装，不支持 zip 导入。64 位设备请装「IJK 播放内核」。不含 bv2C 软解（32 位无该解码库）。",
-      "version": "1.1.0",
+      "version": "1.1.2",
       "type": "apk",
-      "size": 4102802,
-      "url": "packages/ijk-arm32-1.1.0.apk",
+      "size": 4103622,
+      "url": "packages/ijk-arm32-1.1.2.apk",
       "icon": "icons/ijk.png",
       "tags": [
         "内核"
       ],
-      "md5": "9cc2a3bcb72e452d7ae0cd7df99d4386",
+      "md5": "2023b2656ab1d76e0e81b247bfe65bc4",
       "category": "env",
-      "changelog": "v1.1.0：与主线同版本（32 位补位线首次对齐）——含无缝换集（双播放器预载，需 DsPlayer 1.2.2+；旧宿主/旧插件均自动降级）与 1.0.6 起全部能力。首版（1.0.0，arm32 补位包）：v7a 三 so 取 gsyvideoplayer-ex_so 13.2.1 官方 AAR 自带 armeabi-v7a（无 bv2C 软解）；需 DsPlayer 1.1.10+（插件中心 ABI 矩阵开放 v7a）。",
+      "changelog": "v1.1.2：修复无缝换集预载实例未默认关闭内嵌字幕的问题（同主线），避免换集后与外挂字幕双显；仍可手动选择内嵌字幕轨。v1.1.1：内嵌字幕轨（同主线）；32 位补位包无 bv2C 软解。v1.1.0：无缝换集。需 DsPlayer 1.2.2+。",
       "abis": [
         "armeabi-v7a"
       ],
@@ -402,6 +449,146 @@
       "platforms": [
         "android"
       ]
+    },
+    {
+      "id": "ijk-legacy",
+      "name": "IJK 播放内核（1.1.1 回滚备用）",
+      "author": "hjdhnx",
+      "desc": "IJK 播放内核 1.1.1 回滚备用包，仅在 1.1.2 出问题时供临时回退，不在市场展示。保留原 arm64 安装包，正常请使用 ijk 条目。",
+      "version": "1.1.1",
+      "type": "apk",
+      "size": 4233984,
+      "url": "packages/ijk-1.1.1.apk",
+      "icon": "icons/ijk.png",
+      "tags": [
+        "内核"
+      ],
+      "md5": "60715a4716367fcf10788a46bd6a6ee5",
+      "category": "env",
+      "changelog": "v1.1.1：内嵌字幕轨——轨道枚举/切换（getTracks/selectTrack，旧宿主自动跳过）+ 内嵌字幕 cue 直通（timedText 事件 → Dart 自绘层）；起播默认关闭内嵌字幕（防与外挂双显）。v1.1.0：无缝换集（双实例预载首帧后对调）。需 DsPlayer 1.2.2+。",
+      "platforms": [
+        "android"
+      ],
+      "delisted": true,
+      "delistedNote": "回滚备用档：原 1.1.1 arm64 安装包保留原路径与内容，不对外展示、不参与更新检查。正常请使用 ijk 1.1.2；仅供新版异常时临时回退，去掉 delisted 标记即可恢复上架。"
+    },
+    {
+      "id": "ijk-arm32-legacy",
+      "name": "IJK 播放内核（32 位设备，1.1.1 回滚备用）",
+      "author": "hjdhnx",
+      "desc": "IJK 播放内核 1.1.1 的 32 位（armeabi-v7a）回滚备用包，仅在 1.1.2 出问题时供临时回退，不在市场展示。保留原安装包，无 bv2C 软解，正常请使用 ijk-arm32 条目。",
+      "version": "1.1.1",
+      "type": "apk",
+      "size": 4103594,
+      "url": "packages/ijk-arm32-1.1.1.apk",
+      "icon": "icons/ijk.png",
+      "tags": [
+        "内核"
+      ],
+      "md5": "492afd90c21bf6e1952cc460851963a5",
+      "category": "env",
+      "changelog": "v1.1.1：内嵌字幕轨（同主线）；32 位补位包无 bv2C 软解。v1.1.0：无缝换集。需 DsPlayer 1.2.2+。",
+      "abis": [
+        "armeabi-v7a"
+      ],
+      "minApp": "1.1.10",
+      "platforms": [
+        "android"
+      ],
+      "delisted": true,
+      "delistedNote": "回滚备用档：原 1.1.1 armeabi-v7a 安装包保留原路径与内容，不对外展示、不参与更新检查。正常请使用 ijk-arm32 1.1.2；仅供新版异常时临时回退，去掉 delisted 标记即可恢复上架。"
+    },
+    {
+      "id": "fs",
+      "name": "FS 播放内核",
+      "author": "hjdhnx",
+      "desc": "FSPlayer 播放内核插件（IJK 派生 LGPL-2.1，FFmpeg 8.1，4K/HDR/AV1/BV2C(arm64)/ASS 特效字幕，MediaCodec 硬解零拷贝，Vulkan 优先回退 GLES3）。安装后在设置「播放器内核」或播放器底栏切换 FS；与 Exo/MPV/IJK 四内核任切。桥接式插件（必须 APK 安装，不支持 zip 导入）。1.0.4 升级 FSPlayer 1.2.0-beta-1：seek 落在已缓冲范围内直接复用不再清队列重读，拖动更快；arm64 重编保留 bv2C 软解。",
+      "version": "1.0.4",
+      "type": "apk",
+      "size": 12760214,
+      "url": "packages/fs-1.0.4.apk",
+      "icon": "icons/fs.png",
+      "tags": [
+        "内核"
+      ],
+      "md5": "c920c6de5bd32f67d81452446377874b",
+      "category": "env",
+      "changelog": "v1.0.4：升级 FSPlayer 1.2.0-beta-1（上游 #116 seek 复用缓冲：seek 目标落在已缓冲 packet 范围内时裁队列复用，不再 avformat_seek_file + 清空重读，缓冲内拖动更快；seek-in-buffer 默认开）。arm64 libfsplayer.so 同源重编并保留 bv2C 软解，Java 层零变化，宿主协议不变（仍需 1.3.7+ 宿主）。v1.0.3：修复 Surface 尺寸协商纯色画面，按视频尺寸重绑 Surface 确认后起播。v1.0.2：真实 stream 下标、音视频时戳同步、Vulkan/GLES 色彩对齐、自定义 HLS 解复用。",
+      "platforms": [
+        "android"
+      ]
+    },
+    {
+      "id": "fs-arm32",
+      "name": "FS 播放内核（32 位设备）",
+      "author": "hjdhnx",
+      "desc": "FSPlayer 播放内核的 32 位（armeabi-v7a）构建。安装后在设置「播放器内核」或播放器底栏切换 FS；与 Exo/MPV/IJK 四内核任切。桥接式插件必须 APK 安装，不支持 zip 导入。64 位设备请装「FS 播放内核」。1.0.4 与主线同步升级 FSPlayer 1.2.0-beta-1（seek 复用缓冲），无 bv2C 软解。",
+      "version": "1.0.4",
+      "type": "apk",
+      "size": 11440016,
+      "url": "packages/fs-arm32-1.0.4.apk",
+      "icon": "icons/fs.png",
+      "tags": [
+        "内核"
+      ],
+      "md5": "c5ed4da71dda10a9ecf6eaa493c0feb3",
+      "category": "env",
+      "changelog": "v1.0.4：与主线同步升级 FSPlayer 1.2.0-beta-1，官方 v7a so 获得 seek 复用缓冲（同主线 #116），仍无 bv2C 软解；宿主协议不变。v1.0.3：与主线同步 Surface 尺寸握手及首帧预载修复。需 DsPlayer 1.3.7+。",
+      "abis": [
+        "armeabi-v7a"
+      ],
+      "minApp": "1.3.7",
+      "platforms": [
+        "android"
+      ]
+    },
+    {
+      "id": "fs-legacy",
+      "name": "FS 播放内核（1.0.3 回滚备用）",
+      "author": "hjdhnx",
+      "desc": "FS 播放内核 1.0.3 回滚备用包，仅在 1.0.4 出问题时供临时回退，不在市场展示。保留原 arm64 安装包，正常请使用 fs 条目。",
+      "version": "1.0.3",
+      "type": "apk",
+      "size": 12759314,
+      "url": "packages/fs-1.0.3.apk",
+      "icon": "icons/fs.png",
+      "tags": [
+        "内核"
+      ],
+      "md5": "096be89742c64b594b3e5dafd0dda8e3",
+      "category": "env",
+      "changelog": "v1.0.3：修复 Surface 尺寸协商纯色画面，FSPlayer 1.1.5，arm64 保留 bv2C 软解。需 DsPlayer 1.3.7+。",
+      "platforms": [
+        "android"
+      ],
+      "delisted": true,
+      "delistedNote": "回滚备用档：原 1.0.3 arm64 安装包保留原路径与内容，不对外展示、不参与更新检查。正常请使用 fs 1.0.4；仅供新版异常时临时回退，去掉 delisted 标记即可恢复上架。"
+    },
+    {
+      "id": "fs-arm32-legacy",
+      "name": "FS 播放内核（32 位设备，1.0.3 回滚备用）",
+      "author": "hjdhnx",
+      "desc": "FS 播放内核 1.0.3 的 32 位（armeabi-v7a）回滚备用包，仅在 1.0.4 出问题时供临时回退，不在市场展示。保留原安装包，无 bv2C 软解，正常请使用 fs-arm32 条目。",
+      "version": "1.0.3",
+      "type": "apk",
+      "size": 11438728,
+      "url": "packages/fs-arm32-1.0.3.apk",
+      "icon": "icons/fs.png",
+      "tags": [
+        "内核"
+      ],
+      "md5": "1e2e456195f89dedbaa6cbaa9ae49b28",
+      "category": "env",
+      "changelog": "v1.0.3：Surface 尺寸握手修复（同主线），无 bv2C 软解。需 DsPlayer 1.3.7+。",
+      "abis": [
+        "armeabi-v7a"
+      ],
+      "minApp": "1.3.7",
+      "platforms": [
+        "android"
+      ],
+      "delisted": true,
+      "delistedNote": "回滚备用档：原 1.0.3 armeabi-v7a 安装包保留原路径与内容，不对外展示、不参与更新检查。正常请使用 fs-arm32 1.0.4；仅供新版异常时临时回退，去掉 delisted 标记即可恢复上架。"
     },
     {
       "id": "qjs",
@@ -511,6 +698,7 @@
       "md5": "666f8affd6ffe1a156a55715a2a6ecac",
       "changelog": "移除 fjs 子插件（drpy3 换核 qjs_ultra，qjs 子插件升 1.0.2 承接 drpy3 源）；全家桶现为 MPV/Python/QJS/Agent 四插件。",
       "category": "app",
+      "subCategory": "resource",
       "platforms": [
         "android"
       ],
@@ -525,6 +713,7 @@
       "version": "1.1.0",
       "type": "live",
       "category": "app",
+      "subCategory": "resource",
       "url": "packages/iptv-ccsh-1.1.0.json",
       "size": 385,
       "md5": "3d94c518d4797b07bfcb362d17dfe072",
@@ -549,6 +738,7 @@
       "version": "2.2.1",
       "type": "server",
       "category": "app",
+      "subCategory": "resource",
       "url": "packages/lx-sync-2.2.1.zip",
       "size": 6997866,
       "md5": "5c9c921c89aeec81a1f7d8bac6061acf",
@@ -568,14 +758,15 @@
       "id": "danmu-api",
       "name": "弹幕 API 服务",
       "author": "huangxd-",
-      "desc": "LogVar 弹幕 API 服务端 v1.0.1（来源 github.com/huangxd-/danmu_api commit 4c86579，2026-11-07）：兼容弹弹play 协议的弹幕聚合接口，直连爱优腾芒哔咪等平台取弹幕。本版为单文件 bundle 形态（零 node_modules）：真机启动 3.0~3.6s → ~2.0s，包体 6.6MB → 0.77MB。安装后自动创建「弹幕 API」服务（需 nodejs 运行时插件），启动后在 设置→播放器 把弹幕接口改为 http://127.0.0.1:9321 即可自动匹配弹幕；浏览器访问 http://<设备IP>:9321 可搜索调试。另监听 5321 代理端口；配置热重载在 Android 上不可用。",
-      "version": "1.0.1",
+      "desc": "LogVar 弹幕 API 服务端 v1.0.2（来源 github.com/huangxd-/danmu_api commit a97dc44，2026-12-13）：兼容弹弹play 协议的弹幕聚合接口，直连爱优腾芒哔咪等平台取弹幕。本版为单文件 bundle 形态（零 node_modules，包体约 0.85MB）。安装后自动创建「弹幕 API」服务（需 nodejs 运行时插件），启动后在 设置→播放器 把弹幕接口改为 http://127.0.0.1:9321 即可自动匹配弹幕；浏览器访问 http://<设备IP>:9321 可搜索调试。另监听 5321 代理端口；配置热重载在 Android 上不可用。",
+      "version": "1.0.2",
       "type": "server",
       "category": "app",
-      "url": "packages/danmu-1.0.1.zip",
-      "size": 774015,
-      "md5": "e56dfbfce32b4374c17322c5e095a05c",
-      "changelog": "同步上游 55 commits（红果全集合并取弹幕修复、AI 空响应识别与自适应重试、远程季映射加固等）+ 单文件 bundle 形态（rolldown minify 2.3MB，esm-shim 在 node24 豁免、chokidar/redis 维持裁剪）：真机启动 3.0~3.6s→~2.0s，zip 6.6MB→0.77MB，零 node_modules。",
+      "subCategory": "resource",
+      "url": "packages/danmu-1.0.2.zip",
+      "size": 854855,
+      "md5": "0f44537a6ec7a1c84e3117cc77529abb",
+      "changelog": "v1.0.2：同步上游 66 commits（4c86579→a97dc44：红果 seriesId 搜索、埋堆堆空结果重试、跨季纠正/集号解析、5dm 与 lanerc 弹幕源、ASS 字幕格式输出、AI 退避等）+ 重新 bundle（rolldown minify 2.5MB，零 node_modules）；新增 @dan-uni/dan-any-ext-ass 2.2.3 依赖（postinstall 补丁）。",
       "tags": [
         "服务",
         "应用"
@@ -595,6 +786,7 @@
       "version": "1.0.0",
       "type": "server",
       "category": "app",
+      "subCategory": "resource",
       "url": "packages/epg-tool-1.0.0.zip",
       "size": 1460325,
       "md5": "2bf1438c427dcde9677e377b2df6e33b",
@@ -619,6 +811,7 @@
       "version": "0.2.0",
       "type": "server",
       "category": "app",
+      "subCategory": "resource",
       "url": "packages/ra-tts-0.2.0.zip",
       "size": 104835,
       "md5": "15b0990cd158eb002188a0382b0530b5",
@@ -635,17 +828,43 @@
       ]
     },
     {
+      "id": "pan-driver",
+      "name": "网盘驱动服务",
+      "author": "hjdhnx",
+      "desc": "DsPlayer 网盘驱动服务 v1.0.6（协议逐家移植自 github.com/z7786/wenxi 文析助手 commit 97d6a05，AGPL-3.0，原许可随包）：夸克 / UC / 阿里 / 百度 / 迅雷 / 123 / 移动 / 天翼 / 光鸭 / 蓝奏 / 联通 / 115 / 城通 / 蓝奏优享 / 微云 / 小飞机 / PikPak 共 17 家的登录、分享链接有效性检测、分享解析与列目录、取播放直链，经本机回环 HTTP（127.0.0.1:5870，令牌鉴权）供本体调用。单文件 bundle 形态（零 node_modules，包体约 0.26MB）；需先装 nodejs 运行时插件（Windows 侧为 nodejs-win）。需 DsPlayer 本体 ≥1.3.10（已接线：网盘管理「网盘账号」登录入口 + Web 源 fm.pan 网盘检测与播放）；网页登录「点完成拿不到 Cookie」修复需本体 ≥1.4.2（配合壳子第三方 cookie 与采集反馈修复）。凭据只存在本体、随请求下发，服务不落盘任何账号信息；各网盘名称归对应服务商所有，非官方客户端。",
+      "version": "1.0.6",
+      "type": "server",
+      "category": "app",
+      "subCategory": "resource",
+      "url": "packages/pan-driver-1.0.6.zip",
+      "size": 262506,
+      "md5": "f0176f9d41be8e7bc888e838234bed33",
+      "changelog": "v1.0.6：微云、小飞机网页登录页的站点白名单修正（原条目带协议前缀，壳按主机名匹配不上）。v1.0.5：夸克账号下载改走快传通道（跟进 wenxi 2.6.0）——登录账号的文件下载不再先转存，直接经账号自己的快传会话取直链（大文件更快、绕开转存占空间），快传不可用或网络失败自动回退原转存路线，登录失效照常提示重新登录；游客下载失败与容量不足提示文案对齐 wenxi。v1.0.4：17 家移植偏差批量核对修复。光鸭：密码登录的账号令牌过期后自动重登原先必然失败（方法未定义），已修；文件时间显示错乱修复。PikPak：个人盘首次列目录为空（根目录参数映射缺失），已修。UC：分享下载改账号转存优先、失败才走游客直链（对齐 wenxi，避免游客接口限流拖累已登录用户）。夸克：个人盘播放取链 Cookie 老化后失败（取址前不续期会话），已修。联通：分享列表重复项去重失效、直链坏链时不再自动换节点，均已修。天翼：分享大文件（>2GB 档）的移动兜底路线参数缺失，已修。蓝奏：指到 apifile2 域的分享解析必败（域白名单缺项），已修；多 sign 页面取错参数，已修。城通：登录后误报「未返回登录信息」（cookie 路径缺 /v4），已修。阿里：播放接口限频时直接失败（缺 429 自愈重试）、临时转存目录可能泄漏，均已修。微云：登录采集不到 HttpOnly 授权 cookie，已修。迅雷：取链遇临时故障一次即失败（缺读重试），已修。移动云盘 / 天翼补直填 Cookie 登录入口。离线用例 350 例全过。v1.0.3：百度网页登录前先清百度域 cookie（对齐 wenxi）；需配合本体 ≥1.4.2 完整生效。v1.0.2：手机端登录修复（配合本体 ≥1.4.1 生效）。v1.0.1：修复 Android 服务启动即退（入口无条件启动）。v1.0.0 首版：17 家网盘驱动全部照 wenxi 移植。服务无状态，凭据随请求带入、变更随响应带回，由本体保存。",
+      "tags": [
+        "服务",
+        "网盘"
+      ],
+      "icon": "icons/pan-driver.png",
+      "platforms": [
+        "android",
+        "win32",
+        "ios"
+      ],
+      "minApp": "1.3.10"
+    },
+    {
       "id": "demo-sources",
       "name": "演示源包",
       "author": "hjdhnx",
-      "desc": "本地源码集合包（应用类）：整包按 DsPlayer 目录树解压——源文件落 sdcard/dsplayer/spider/。含 dr2/dr3/hipy/js 四类引擎源（js/ 含 cat 生态源与「牛牛视频」——动态筛选示例源：home 不带静态筛选、分类第 1 页响应下发 filters，进分类后筛选面板即时补齐，需支持该特性的新版本体）、html 八形态 Web 源（bilibili 完整版 / Web源演示教学 / 配置助手——壳内接口配置一键管理（内置常用猫源/接口清单，添加/应用并刷新/删除，需本体新增 ds.profiles 桥）/ 独狼影视聚合——6 站聚合的便携 WebHome 应用 / 歪比巴卜页面增强器 booster——wbbb1.web.json+wbbb1.js 成对分发 / fm 桥自验探针——fm-selftest.html 与 GM 包装层探针 gm-probe.web.json+gm-probe.js 成对 / 五子棋宝典——先手必胜冲四套娃修炼（自包含棋盘 + VCF 出题器，纯前端，浏览器/壳内通用）/ 怀旧游戏——12 站 jar/NES 老游戏站书签导航（友链摸瓜验活收录，点卡片直达））共 26 个文件；独狼源磁力集在安装「磁力播放」插件后推壳整表播放。",
-      "version": "1.2.17",
+      "desc": "本地源码集合包（应用类）：整包按 DsPlayer 目录树解压——源文件落 sdcard/dsplayer/spider/。含 dr2/dr3/hipy/js 四类引擎源（js/ 含 cat 生态源与「牛牛视频」——动态筛选示例源：home 不带静态筛选、分类第 1 页响应下发 filters，进分类后筛选面板即时补齐，需支持该特性的新版本体）、html 八形态 Web 源（bilibili 完整版 / Web源演示教学 / 配置助手——壳内接口配置一键管理（内置常用猫源/接口清单，添加/应用并刷新/删除，需本体新增 ds.profiles 桥）/ 独狼影视聚合——6 站聚合的便携 WebHome 应用 / 歪比巴卜页面增强器 booster——wbbb1.web.json+wbbb1.js 成对分发 / fm 桥自验探针——fm-selftest.html 与 GM 包装层探针 gm-probe.web.json+gm-probe.js 成对 / 五子棋宝典——先手必胜冲四套娃修炼（自包含棋盘 + VCF 出题器，纯前端，浏览器/壳内通用）/ 怀旧游戏——12 站 jar/NES 老游戏站书签导航（友链摸瓜验活收录，点卡片直达））共 29 个文件；hipy/ 新增「sdcard读写探针」；独狼源磁力集在安装「磁力播放」插件后推壳整表播放。",
+      "version": "1.2.19",
       "type": "source",
       "category": "app",
-      "url": "packages/demo-sources-1.2.17.zip",
-      "size": 1308582,
-      "md5": "a4eabe3811c4e2c2dfdcc979210b7224",
-      "changelog": "1.2.17：新增「dr3能力探针」源（spider/dr3/）——引擎能力实测工具源：分类列《drpy3 源写作指南》章节、条目即函数/对象名，点一下实测 typeof 存在性 + 最小冒烟调用，结果 toast 一行摘要、全量细节打 logcat（搜 [probe]）；含 8·效率基准组（校准式迭代 + 3 轮中位）——新增「长文本编解码往返」用 ~256KB 混合载荷（中文/emoji/ASCII）先校验字符串逐字 + 字节逐字节往返一致、再分编码/解码两段独立计时，并把源包内央视频d3 的 fastBase64 同场对照，回答「哪个 base64 通道最快」；全程零网络依赖，写源怀疑壳子有没有某函数时用它逐个验证。同时与本体 v1.3.x 的「放入 dr3 示例源」种子对齐（种子清单早含本文件、源包此前缺，属漂移）。 1.2.16：配置助手新增「网盘账号」板块——网页快捷配置 Emby / WebDAV / Alist，与实验室「网盘管理」读写同一份数据：账号列表（协议徽标/用户/密码打码/启用态 + 测试·停用·删除）、「推荐网盘」两个实测可用的公开 Emby（emby1.5671234.xyz、emby.fool.im，一键添加即自动连接测试）、手动表单（协议下拉 + 地址/用户/密码/名称）。经新增的 ds.netdisks 桥（list/add/test/toggle/remove 五方法，凭据只写不读——列表只回打码值）驱动，应用后自动同步「网盘」tab。⚠️ 需本体含 ds.netdisks 桥的新版本；旧版本体上该板块降级显示「当前版本不支持」，不影响接口配置主功能。 1.2.15：新增「怀旧游戏」WEB 源——老游戏站书签导航页：收录 12 个 jar/NES 老游戏站（jvgm.cn / java.52emu.cn 两站为主，其余从两站友链顺藤摸瓜逐一验活收录：E简JAVA 档案、J2MECloud 分享站+网盘、Java游戏小站、jvgme、幻蓝小站、怀旧模拟机 NES 在线玩、EKA2L1 塞班模拟在线、老设备导航），按「收藏 / J2ME站 / 模拟器在线玩 / 资料导航」分组，卡片点开直达、单站复制与整表复制地址，手机/PC/深色自适应，改页面内 SITES 常量即可增删书签。1.2.14：新增「牛牛视频」JS 源——动态筛选首个示例源：home 不下发静态筛选，分类第 1 页响应携带 filters（排序/类型/地区/年份/状态五组），进入分类后筛选面板即时出现（需支持「分类筛选动态更新」的新版本体；旧版本体可正常浏览播放，仅无动态面板）。catvod-open 生态源，播放走 getProxy 本地代理通道（m3u8 现签防 403 / 短剧 ClearKey 直出或流式代理解密）。1.2.13：新增「五子棋宝典」WEB 源——纯前端五子棋先手必胜修炼页：程序自动生成「必胜套娃」题目（保证黑棋存在连续冲四杀法链），你执黑每步必须做冲四，白棋被迫唯一应手；走错当场拦下（会算断链与白棋反杀）。含逐步示范、常驻提示、显示冲四点教学模式、落子动画与 PC 悬停预览，手机/PC/深色自适应，无外部依赖双击即玩。1.2.12：配置助手内置接口清单新增「嗷呜」jar 线路（https://9763.kstore.vip/aowu.json）；摸鱼/唐三/嗷呜三条 jar 线路在 1.1.6 + JAR 插件 1.1.0 真机通过（home/detail/play 或加固 payload 启动，具体见本体 v1.1.6 档案）。1.2.11：新增「配置助手」WEB 源——壳内接口配置（profile）可视化一键管理：列出当前配置（启用状态 / 猫源或接口标签 / 上次刷新时间），支持「应用并刷新」「刷新」「删除」；内置 9 条常用在线猫源/接口清单（摸鱼/唐三/嗷呜/牛二/豆儿/潇洒/Y佬/L佬/潇洒开源）一键添加并应用，也可手动填地址；URL 凭据显示打码。依赖本体新增的 ds.profiles 桥（旧版本体打开会提示升级）。1.2.10：独狼聚合源磁力推送放开——壳子装了「磁力播放」插件（fm.magnetReady / ds.env.magnet）时磁力集推壳子详情页整表播放（种子文件列表 / 边下边播），未装回落 fm.pan.play（IDM+）/剪贴板；夸克网盘恒复制链接。1.2.9：新增「独狼影视聚合」WEB 源——独播库/剧下饭/热播/TVB云播/pomo/喜马拉雅 6 站聚合的便携 WebHome 应用（页面自带搜索/详情/选集/听书播放）；配套本体 resolver 双契约（ep 对象 / URL 串入参、裸 URL 返回）后可在壳子详情页整表连播（独播库 HLS 与 TVB 线路真机验收）。pomo 为磁力，点集走下载器/剪贴板。1.2.8：百忙无果d3 详情页标题恒为「还没有收到任」根修——mgtv 改版后 HTML 选择器失效（.vt-txt 无匹配 → 标题抓空 → 兜底把页面模板文案 p:eq(0) 前 6 字当标题）；detail 改全 JSON 接口（episode/list + video/info）取值，不再依赖页面结构。1.2.7：央视频d3 代理播放提速——TS 段 base64 编码改走 qjs_ultra C 层 Uint8Array.toBase64（三级回退 toBase64→Buffer→纯 JS，逐字符一致），每段 370-520ms → 2-10ms，起播约省 1-2s（续播段数越多省得越多）；作为「源内重活先查宿主 C 能力」典型案例。1.2.6：新增 fm 桥自验探针——fm-selftest.html（打开自动跑 28 项 fm/ds API 自检表，结果打 console/logcat；group B 手点导航/播放类）+ gm-probe.web.json/.js（booster 语境 GM 包装层 8 项探针，与自验页同页合一）。配套本体 v0.9.9+ 的 fm 全量兼容（webhtv WebHome 对标：fm.vod/stat/ctrl/device/site/config/history/pan 降级/GM 包装层）。GM 探针源 api 为 Android 绝对路径 /storage/emulated/0/…（桌面端可按需手改）。",
+      "subCategory": "resource",
+      "url": "packages/demo-sources-1.2.19.zip",
+      "size": 1315416,
+      "md5": "247fa49a95cc136903cdb3bb0756b091",
+      "changelog": "1.2.19：新增 Python 本地源「sdcard读写探针」。打开「运行探针」后才写入、读回并清理独占样本；不联网、不删除既有文件。旧引擎、未授权或可选目录不存在时显示跳过。 1.2.18：新增「快手直播d3」DR3 源（spider/dr3/）——FongMi 新格式实时弹幕示例源：快手直播热门/分区/搜索/详情/多线路播放；play 经 ctx.danmakuUrl 返回弹幕订阅 URL，danmaku(ctx,id,emit) 每 2s POST 拉取 recall 评论区并用 TextDecoder/BigInt/atob（兼容 Uint8Array.fromBase64）解 protobuf CommentFeed 逐条 emit（text/nick/color/size/type，含 ready 握手、失败降级按房间 id 回溯、停止函数清理定时器）；同时演示直播源结构与弹幕订阅完整生命周期；⚠️ 需本体含 drpy3 实时弹幕（danmaku 钩子 + spider:// 订阅）支持的新版本。 1.2.17：新增「dr3能力探针」源（spider/dr3/）——引擎能力实测工具源：分类列《drpy3 源写作指南》章节、条目即函数/对象名，点一下实测 typeof 存在性 + 最小冒烟调用，结果 toast 一行摘要、全量细节打 logcat（搜 [probe]）；含 8·效率基准组（校准式迭代 + 3 轮中位）——新增「长文本编解码往返」用 ~256KB 混合载荷（中文/emoji/ASCII）先校验字符串逐字 + 字节逐字节往返一致、再分编码/解码两段独立计时，并把源包内央视频d3 的 fastBase64 同场对照，回答「哪个 base64 通道最快」；全程零网络依赖，写源怀疑壳子有没有某函数时用它逐个验证。同时与本体 v1.3.x 的「放入 dr3 示例源」种子对齐（种子清单早含本文件、源包此前缺，属漂移）。 1.2.16：配置助手新增「网盘账号」板块——网页快捷配置 Emby / WebDAV / Alist，与实验室「网盘管理」读写同一份数据：账号列表（协议徽标/用户/密码打码/启用态 + 测试·停用·删除）、「推荐网盘」两个实测可用的公开 Emby（emby1.5671234.xyz、emby.fool.im，一键添加即自动连接测试）、手动表单（协议下拉 + 地址/用户/密码/名称）。经新增的 ds.netdisks 桥（list/add/test/toggle/remove 五方法，凭据只写不读——列表只回打码值）驱动，应用后自动同步「网盘」tab。⚠️ 需本体含 ds.netdisks 桥的新版本；旧版本体上该板块降级显示「当前版本不支持」，不影响接口配置主功能。 1.2.15：新增「怀旧游戏」WEB 源——老游戏站书签导航页：收录 12 个 jar/NES 老游戏站（jvgm.cn / java.52emu.cn 两站为主，其余从两站友链顺藤摸瓜逐一验活收录：E简JAVA 档案、J2MECloud 分享站+网盘、Java游戏小站、jvgme、幻蓝小站、怀旧模拟机 NES 在线玩、EKA2L1 塞班模拟在线、老设备导航），按「收藏 / J2ME站 / 模拟器在线玩 / 资料导航」分组，卡片点开直达、单站复制与整表复制地址，手机/PC/深色自适应，改页面内 SITES 常量即可增删书签。1.2.14：新增「牛牛视频」JS 源——动态筛选首个示例源：home 不下发静态筛选，分类第 1 页响应携带 filters（排序/类型/地区/年份/状态五组），进入分类后筛选面板即时出现（需支持「分类筛选动态更新」的新版本体；旧版本体可正常浏览播放，仅无动态面板）。catvod-open 生态源，播放走 getProxy 本地代理通道（m3u8 现签防 403 / 短剧 ClearKey 直出或流式代理解密）。1.2.13：新增「五子棋宝典」WEB 源——纯前端五子棋先手必胜修炼页：程序自动生成「必胜套娃」题目（保证黑棋存在连续冲四杀法链），你执黑每步必须做冲四，白棋被迫唯一应手；走错当场拦下（会算断链与白棋反杀）。含逐步示范、常驻提示、显示冲四点教学模式、落子动画与 PC 悬停预览，手机/PC/深色自适应，无外部依赖双击即玩。1.2.12：配置助手内置接口清单新增「嗷呜」jar 线路（https://9763.kstore.vip/aowu.json）；摸鱼/唐三/嗷呜三条 jar 线路在 1.1.6 + JAR 插件 1.1.0 真机通过（home/detail/play 或加固 payload 启动，具体见本体 v1.1.6 档案）。1.2.11：新增「配置助手」WEB 源——壳内接口配置（profile）可视化一键管理：列出当前配置（启用状态 / 猫源或接口标签 / 上次刷新时间），支持「应用并刷新」「刷新」「删除」；内置 9 条常用在线猫源/接口清单（摸鱼/唐三/嗷呜/牛二/豆儿/潇洒/Y佬/L佬/潇洒开源）一键添加并应用，也可手动填地址；URL 凭据显示打码。依赖本体新增的 ds.profiles 桥（旧版本体打开会提示升级）。1.2.10：独狼聚合源磁力推送放开——壳子装了「磁力播放」插件（fm.magnetReady / ds.env.magnet）时磁力集推壳子详情页整表播放（种子文件列表 / 边下边播），未装回落 fm.pan.play（IDM+）/剪贴板；夸克网盘恒复制链接。1.2.9：新增「独狼影视聚合」WEB 源——独播库/剧下饭/热播/TVB云播/pomo/喜马拉雅 6 站聚合的便携 WebHome 应用（页面自带搜索/详情/选集/听书播放）；配套本体 resolver 双契约（ep 对象 / URL 串入参、裸 URL 返回）后可在壳子详情页整表连播（独播库 HLS 与 TVB 线路真机验收）。pomo 为磁力，点集走下载器/剪贴板。1.2.8：百忙无果d3 详情页标题恒为「还没有收到任」根修——mgtv 改版后 HTML 选择器失效（.vt-txt 无匹配 → 标题抓空 → 兜底把页面模板文案 p:eq(0) 前 6 字当标题）；detail 改全 JSON 接口（episode/list + video/info）取值，不再依赖页面结构。1.2.7：央视频d3 代理播放提速——TS 段 base64 编码改走 qjs_ultra C 层 Uint8Array.toBase64（三级回退 toBase64→Buffer→纯 JS，逐字符一致），每段 370-520ms → 2-10ms，起播约省 1-2s（续播段数越多省得越多）；作为「源内重活先查宿主 C 能力」典型案例。1.2.6：新增 fm 桥自验探针——fm-selftest.html（打开自动跑 28 项 fm/ds API 自检表，结果打 console/logcat；group B 手点导航/播放类）+ gm-probe.web.json/.js（booster 语境 GM 包装层 8 项探针，与自验页同页合一）。配套本体 v0.9.9+ 的 fm 全量兼容（webhtv WebHome 对标：fm.vod/stat/ctrl/device/site/config/history/pan 降级/GM 包装层）。GM 探针源 api 为 Android 绝对路径 /storage/emulated/0/…（桌面端可按需手改）。",
       "tags": [
         "本地源",
         "应用"
@@ -661,14 +880,15 @@
       "id": "web-rules",
       "name": "Web 规则源包",
       "author": "hjdhnx",
-      "desc": "本地 Web 源集合包（应用类）：整包按 DsPlayer 目录树解压到 sdcard/dsplayer/spider/html/。含 10 个单文件 Web 源（TG短剧 / 宝宝在线 / 玩偶盘搜[盘] / 网抑[听] / 网页游[游戏] / 苹果音乐[听] / 豆瓣盘搜[听] / 连连看[游戏] / 酷我[听] / 音乐合集[听]）+ ui/ 目录包源（23 套全源浏览皮肤 + 音乐播放器内嵌页，入口 index.html 为皮肤选择界面）共 36 个文件。目录含 index.html 即自动成源，不需要 .web.json 或 UI.json 清单。注意：皮肤数据由页面直连本机网关 /mcp（list_sites/site_home/site_category/site_search/site_detail），首次进入需粘贴 MCP token（插件页 → 本地网关 → 「复制 Claude 配置 JSON」整段粘入即可）；皮肤页 Vue3/FontAwesome 走 CDN，离线环境为空白。",
-      "version": "1.0.0",
+      "desc": "本地 Web 源集合包（应用类）：整包按 DsPlayer 目录树解压到 sdcard/dsplayer/spider/html/。含 11 个单文件 Web 源（TG短剧 / 宝宝在线 / 玩偶盘搜[盘] / 网抑[听] / 网页游[游戏] / 苹果音乐[听] / 豆瓣盘搜[听] / 连连看[游戏] / 酷我[听] / 音乐合集[听] / 写源推荐）+ ui/ 目录包源（23 套全源浏览皮肤 + 音乐播放器内嵌页，入口 index.html 为皮肤选择界面）共 37 个文件。目录含 index.html 即自动成源，不需要 .web.json 或 UI.json 清单。注意：皮肤数据由页面直连本机网关 /mcp（list_sites/site_home/site_category/site_search/site_detail），首次进入需粘贴 MCP token（插件页 → 本地网关 → 「复制 Claude 配置 JSON」整段粘入即可）；皮肤页 Vue3/FontAwesome 走 CDN，离线环境为空白。",
+      "version": "1.0.2",
       "type": "source",
       "category": "app",
-      "url": "packages/web-rules-1.0.0.zip",
-      "size": 1407499,
-      "md5": "2011d7de58402675c36ffb38aa647109",
-      "changelog": "1.0.0：首发——Web 源规则包。10 个单文件 Web 源（短剧 / 盘搜 / 音乐 / 小游戏）+ ui 目录包源（23 套全源浏览皮肤 + 音乐播放器，index.html 选择界面）；spider/html/ 直落位，装完重进点播页自动入库（旧版本体装本包无副作用）；ui 目录包天然成源，无需 UI.json/清单（清单只用于无自有 html 的注入型源）。皮肤依赖本机网关 /mcp 与手贴 MCP token；筛选参数为 drpyS 形态，在 DsPlayer 内静默不生效。",
+      "subCategory": "resource",
+      "url": "packages/web-rules-1.0.2.zip",
+      "size": 1446045,
+      "md5": "d9139af1d329cd45ffe8fcfd518418e2",
+      "changelog": "1.0.2：「玩偶盘搜[盘]」更新到优化版 59.0（单文件完整版，432KB → 534KB）——网盘链接有效性检测改走本体 fm.pan.check（需本体 ≥1.3.10 + 网盘驱动服务插件），检测开关与各网盘类型（夸克 / UC / 阿里 / 百度 / 迅雷 / 123 / 115 / 天翼 / 移动 / 光鸭 / PikPak）识别扩充，播放走 fm.pan.play 由本体取直链。\n1.0.1：新增单文件 Web 源「写源推荐」——写源常用工具导航（37 项：在线加解密 / 图片与 CORS 代理 / JS 调试反混淆 / 请求调试 / 托管 CDN），内置代理地址拼接（wsrv 图片代理 + 两个公共 CORS 代理），纯静态页。\n1.0.0：首发——Web 源规则包。10 个单文件 Web 源（短剧 / 盘搜 / 音乐 / 小游戏）+ ui 目录包源（23 套全源浏览皮肤 + 音乐播放器，index.html 选择界面）；spider/html/ 直落位，装完重进点播页自动入库（旧版本体装本包无副作用）；ui 目录包天然成源，无需 UI.json/清单（清单只用于无自有 html 的注入型源）。皮肤依赖本机网关 /mcp 与手贴 MCP token；筛选参数为 drpyS 形态，在 DsPlayer 内静默不生效。",
       "tags": [
         "本地源",
         "Web源",
@@ -689,6 +909,7 @@
       "version": "1.1.0",
       "type": "source",
       "category": "app",
+      "subCategory": "resource",
       "url": "packages/web-games-1.1.0.zip",
       "size": 1636,
       "md5": "b91919e191aa662f5f874c97abc9c396",
@@ -802,6 +1023,7 @@
       "version": "18.2",
       "type": "apk",
       "category": "app",
+      "subCategory": "app",
       "pkg": "idm.internet.download.manager.plus",
       "size": 56815021,
       "url": "https://github.com/hjdhnx/dsplayer-plugin/releases/download/idmplus-18.2/idmplus-18.2-CN.apk",
@@ -824,6 +1046,7 @@
       "version": "1.0.1",
       "type": "source",
       "category": "app",
+      "subCategory": "resource",
       "url": "packages/catlib-1.0.1.zip",
       "size": 303660,
       "md5": "230bb916281be3e351a263c93cda9ba8",
@@ -847,6 +1070,7 @@
       "version": "2.14.5",
       "type": "apk",
       "category": "app",
+      "subCategory": "app",
       "pkg": "bin.mt.plus.canary",
       "size": 26548891,
       "url": "packages/mtmanager-2.14.5.apk",
@@ -871,6 +1095,7 @@
       "version": "2.2.0",
       "type": "apk",
       "category": "app",
+      "subCategory": "app",
       "pkg": "dev.aigw.app",
       "size": 1608166,
       "url": "packages/aigw-2.2.0.apk",
@@ -893,6 +1118,7 @@
       "version": "1.29",
       "type": "apk",
       "category": "app",
+      "subCategory": "app",
       "pkg": "dev.raccoon2api",
       "size": 733693,
       "url": "packages/raccoon-1.29.apk",
@@ -915,6 +1141,7 @@
       "version": "1.5.10",
       "type": "apk",
       "category": "app",
+      "subCategory": "app",
       "pkg": "dev.agentmore2api",
       "size": 190022,
       "url": "packages/zhipu-gw-1.5.10.apk",
@@ -934,18 +1161,19 @@
       "name": "Go Music DL 音乐下载",
       "author": "guohuiyuan",
       "desc": "音乐搜索、试听和下载服务（Go 单文件二进制，runtime=binary 以子进程方式由宿主拉起）：默认参数 web --port 37777 --no-browser，启动后浏览器访问 http://127.0.0.1:37777 搜索/试听/下载音乐；健康检查 /music/healthz，内置国内 DNS 白名单修复 Android 环境 DNS 解析。上游 github.com/guohuiyuan/go-music-dl。",
-      "version": "1.1.1",
+      "version": "1.1.10",
       "type": "import",
       "category": "app",
-      "size": 10931895,
-      "url": "packages/go-music-dl-1.1.1.zip",
+      "subCategory": "resource",
+      "size": 12378845,
+      "url": "packages/go-music-dl-1.1.10.zip",
       "icon": "icons/go-music-dl.png",
       "tags": [
         "音乐",
         "服务"
       ],
-      "md5": "c399daf9fdfae6275b2f025699091ced",
-      "changelog": "首录 1.1.1：市场上架重打包——包内 plugin.json 的 binaries.android 由 bin/music-dl-android 修正为纯文件名 music-dl-android（binaries 铁律：本体按 bin/<声明值> 落盘，带 bin/ 前缀拼成 bin/bin/ 死路径），二进制与上游分发包逐字节一致。",
+      "md5": "46304a23768ae13ff6a9d5f24f8f060f",
+      "changelog": "v1.1.10：同步上游 v1.1.10 arm64 发行版（linux_arm64.tar.gz 内的 music-dl 二进制逐字节一致，sha256 b15fb86e…；市场侧重打包仅改版本号与二进制名 music-dl-android）。CLI 仍为 web --port 37777 --no-browser，健康检查 /music/healthz（新版文档确认 /healthz 挂在 /music 基路径下）。",
       "platforms": [
         "android"
       ]
@@ -958,6 +1186,7 @@
       "version": "1.3.0",
       "type": "import",
       "category": "app",
+      "subCategory": "resource",
       "size": 48252153,
       "url": "packages/OpenList-1.3.0.zip",
       "icon": "icons/openlist.png",
@@ -975,19 +1204,20 @@
       "id": "frp",
       "name": "frp 内网穿透客户端",
       "author": "fatedier",
-      "desc": "fatedier/frp 客户端 frpc v0.71.0（Go 单文件二进制，runtime=binary 以子进程方式由宿主拉起）：把本机或局域网服务通过 frps 服务器穿透到公网访问，典型搭配 DsPlayer 内的 OpenList 网盘、洛雪同步等服务。内置 Android DNS 修复（net.DefaultResolver 公共 DNS 直连回退，juku-lite/guoapi 同款真机验证方案）与配置模板自动生成——首次启动在 /sdcard/dsplayer/server/frpc/frpc.toml 生成带注释模板，改完 serverAddr/auth.token 后热重载或重启服务；管理面板 http://127.0.0.1:7400（admin/admin，精简版：重载/状态），/healthz 兼作服务健康检查。上游 github.com/fatedier/frp。",
-      "version": "0.71.0",
+      "desc": "fatedier/frp 客户端 frpc v0.72.1（Go 单文件二进制，runtime=binary 以子进程方式由宿主拉起）：把本机或局域网服务通过 frps 服务器穿透到公网访问，典型搭配 DsPlayer 内的 OpenList 网盘、洛雪同步等服务。内置 Android DNS 修复（net.DefaultResolver 公共 DNS 直连回退，juku-lite/guoapi 同款真机验证方案）与配置模板自动生成——首次启动在 /sdcard/dsplayer/server/frpc/frpc.toml 生成带注释模板，改完 serverAddr/auth.token 后热重载或重启服务；管理面板 http://127.0.0.1:7400（admin/admin，精简版：重载/状态），/healthz 兼作服务健康检查。上游 github.com/fatedier/frp。",
+      "version": "0.72.1",
       "type": "import",
       "category": "app",
-      "size": 3773335,
-      "url": "packages/frp-0.71.0.zip",
+      "subCategory": "resource",
+      "size": 3963973,
+      "url": "packages/frp-0.72.1.zip",
       "icon": "icons/frp.png",
       "tags": [
         "网络",
         "服务"
       ],
-      "md5": "cfcc8011c112f4623d115c80fda828db",
-      "changelog": "首录 frpc v0.71.0：构建自官方 tag tarball（GOOS=linux/arm64 静态编译 + UPX 压至 3.77MB），注入 Android 适配——公共 DNS 直连修复插件环境系统 resolver 失效；配置文件缺失自动生成带注释 TOML 模板（含 webServer 管理面板与示例代理，健康检查依赖 webServer.port 7400）；管理面板为免 npm 构建的精简 HTML（重载/状态按钮），后端 /healthz 与 /api/* 接口全量可用。",
+      "md5": "205b4eb176c72a82813c6522215da187",
+      "changelog": "v0.72.1：同步上游 frpc v0.72.1（官方 tag tarball 源码构建，GOOS=linux/arm64 静态编译 + UPX 压至 3.96MB）；patches 注入保持不变（公共 DNS 直连、配置模板自动生成、精简管理面板）；同源 Windows 产物冒烟通过（模板生成 + /healthz 200 + /api/status 200）。",
       "platforms": [
         "android"
       ]
@@ -1000,6 +1230,7 @@
       "version": "2.63.25",
       "type": "import",
       "category": "app",
+      "subCategory": "resource",
       "size": 11018779,
       "url": "packages/filebrowser-2.63.25.zip",
       "icon": "icons/filebrowser.png",
@@ -1021,6 +1252,7 @@
       "version": "2.63.25",
       "type": "import",
       "category": "app",
+      "subCategory": "resource",
       "size": 10907101,
       "url": "packages/filebrowser-arm32-2.63.25.zip",
       "icon": "icons/filebrowser.png",
@@ -1041,20 +1273,21 @@
       "id": "clash-meta",
       "name": "Clash Meta 代理内核",
       "author": "MetaCubeX",
-      "desc": "MetaCubeX/mihomo v1.19.32 代理内核（Go 单文件二进制，runtime=binary 以子进程方式由宿主拉起）：提供本地 HTTP/SOCKS 混合代理端口（127.0.0.1:7890）与完整 RESTful 控制接口，支持 VMess / VLESS / Shadowsocks / Trojan / Hysteria / TUIC / Snell 等协议，内置规则分流、DNS 与远程订阅 provider。内置 metacubexd 网页面板（插件启动即解压到插件私有目录，浏览器开 http://127.0.0.1:9090/ui 即可导入订阅、切节点、看连接与日志）；GeoIP / GeoSite 数据已随包内置，首启不联网下载；首次启动在 /storage/emulated/0/dsplayer/server/clash-meta/config.yaml 生成带注释模板，直接编辑该文件后到插件页停止→启动即生效。注意：本插件只提供本地代理端口，DsPlayer 本体的网络请求不会自动走它——需要在支持代理设置的 App / 浏览器里填 127.0.0.1:7890；无 root 设备不使用 TUN 全局模式（该能力需系统安装型 App）。上游 github.com/MetaCubeX/mihomo（GPL-3.0，对应源码与修改说明见包内 SOURCE-NOTICE.txt）。",
-      "version": "1.19.32",
+      "desc": "MetaCubeX/mihomo v1.19.35 代理内核（Go 单文件二进制，runtime=binary 以子进程方式由宿主拉起）：提供本地 HTTP/SOCKS 混合代理端口（127.0.0.1:7890）与完整 RESTful 控制接口，支持 VMess / VLESS / Shadowsocks / Trojan / Hysteria / TUIC / Snell 等协议，内置规则分流、DNS 与远程订阅 provider。内置 metacubexd 网页面板（插件启动即解压到插件私有目录，浏览器开 http://127.0.0.1:9090/ui 即可导入订阅、切节点、看连接与日志）；GeoIP / GeoSite 数据已随包内置，首启不联网下载；首次启动在 /storage/emulated/0/dsplayer/server/clash-meta/config.yaml 生成带注释模板，直接编辑该文件后到插件页停止→启动即生效。注意：本插件只提供本地代理端口，DsPlayer 本体的网络请求不会自动走它——需要在支持代理设置的 App / 浏览器里填 127.0.0.1:7890；无 root 设备不使用 TUN 全局模式（该能力需系统安装型 App）。上游 github.com/MetaCubeX/mihomo（GPL-3.0，对应源码与修改说明见包内 SOURCE-NOTICE.txt）。",
+      "version": "1.19.35",
       "type": "import",
       "category": "app",
-      "size": 19284186,
-      "url": "packages/clash-meta-1.19.32.zip",
+      "subCategory": "resource",
+      "size": 19206930,
+      "url": "packages/clash-meta-1.19.35.zip",
       "icon": "icons/clash-meta.png",
       "tags": [
         "网络",
         "服务",
         "代理"
       ],
-      "md5": "f8abed45dea0077a736226050c275cc4",
-      "changelog": "首录 mihomo v1.19.32（MetaCubeX 官方 tag 源码构建，GOOS=android GOARCH=arm64 CGO_ENABLED=0 纯静态交叉编译 + -trimpath/-s -w + UPX，19.3MB）。注入单点适配补丁 dsplayer.go：①home 目录落插件私有目录（cache.db 的 bbolt 写 mmap 在 Android 11+ 的 sdcard FUSE 上会报 function not implemented，同 filebrowser 踩坑）；②配置留 sdcard 可编辑，未授权存储时自动回落私有目录；③内嵌 metacubexd 面板（gh-pages 28a9589f，MIT）启动释放到 <home>/ui；④内嵌 GeoIP/GeoSite（meta-rules-dat）避免首条 GEOIP 规则触发 GitHub 下载失败导致内核 fatal。健康检查走面板 /version（命令行强制覆盖 127.0.0.1:9090，用户换订阅不会打挂探活）。验收：雷电模拟器（x86_64 宿主进程）走完整宿主链路——插件中心导入 installed=1、binplug start 后 status=running port=9090、面板 /ui/ 返回 200、经 7890 真实转发 generate_204 返回 204、出口 IP 生效、停止后进程与端口均释放；同源 Windows 产物冒烟覆盖配置生成/面板解压/API 探活。",
+      "md5": "a30c63a45f781bc51db28183b79fb15f",
+      "changelog": "v1.19.35：同步 mihomo v1.19.35（官方 tag 源码构建，GOOS=android GOARCH=arm64 CGO_ENABLED=0 纯静态 + -trimpath/-s -w + UPX，19.2MB）；dsplayer 单点补丁（私有 home / sdcard 配置 / 内嵌 metacubexd 面板与 GeoIP+GeoSite）原样注入；同源 Windows 产物冒烟通过（配置生成 / 面板解压 / /version 200）。",
       "platforms": [
         "android"
       ],
@@ -1070,6 +1303,7 @@
       "version": "1.1.1",
       "type": "apk",
       "category": "app",
+      "subCategory": "app",
       "pkg": "com.dsplayer.vm",
       "size": 131348314,
       "url": "https://github.com/hjdhnx/dsplayer-plugin/releases/download/docker-vm-1.1.1/docker-vm-1.1.1.apk",
@@ -1091,20 +1325,20 @@
       "id": "captcha-bypass",
       "name": "验证码识别服务",
       "author": "Hiram-Wong",
-      "desc": "OCR 验证码识别 HTTP 服务（上游 Hiram-Wong/captcha-bypass，Rust 重写 + onnx 本地推理）：POST /detect /ocr /rotate /slide 四类验证码接口（内置 OpenAPI 文档），模型随包内置（detect/ocr_pp/ocr_dddd/rotate），默认端口 7788（PORT 环境变量可改）。仅供 Android arm64；Windows 端用独立条目 captcha-bypass-win。包体 157.5MB 走 GitHub Release 资产分发。需本体 ≥1.0.6（bin/ 附属文件随包落位 + abis 安装期门配套）。",
-      "version": "1.1.2",
+      "desc": "OCR 验证码识别 HTTP 服务（上游 Hiram-Wong/captcha-bypass，Rust 复刻版 FoxNick/captcha-bypass-rs + onnx 本地推理）：POST /detect /ocr /rotate /slide 四类验证码接口（内置 OpenAPI 文档），模型随包内置（detect/ocr_pp/ocr_dddd/rotate），默认端口 7788（PORT 环境变量可改）。仅供 Android arm64；Windows 端用独立条目 captcha-bypass-win。包体 157.5MB 走 GitHub Release 资产分发。需本体 ≥1.0.6（bin/ 附属文件随包落位 + abis 安装期门配套）。",
+      "version": "1.1.3",
       "type": "import",
       "category": "env",
-      "size": 165187149,
-      "url": "https://github.com/hjdhnx/dsplayer-plugin/releases/download/captcha-bypass-1.1.2/captcha-bypass-1.1.2.zip",
+      "size": 165195530,
+      "url": "https://github.com/hjdhnx/dsplayer-plugin/releases/download/captcha-bypass-1.1.3/captcha-bypass-1.1.3.zip",
       "icon": "icons/captcha-bypass.png",
       "tags": [
         "OCR",
         "服务"
       ],
-      "md5": "755c8147e3662cf3e3d3678302531712",
+      "md5": "a9e3b48fb96604ff008222475208df4e",
       "minApp": "1.0.6",
-      "changelog": "v1.1.2：上游 Rust 重写 + 优化版 arm64 二进制替换（原 Bun 打包），接口/模型布局不变得益于健康检查升级为 /health；新二进制模型从可执行文件旁 models/ 读取，与既有落盘布局兼容，无需改参数。",
+      "changelog": "v1.1.3：Rust 复刻版对齐上游 1.1.3——rotate 修复（角度规范化到 [0,360)、CV 路径旋转方向取反、bestAngle/bestScore 非法值校验）；其余 1.1.3 变更（onnxruntime-web 释放并发保护、OCR 公式结果校验等）Rust 侧等价或原生不适用；模型文件与 1.1.2 相同（onnx 逐字节一致）。",
       "platforms": [
         "android"
       ],
@@ -1116,20 +1350,20 @@
       "id": "captcha-bypass-win",
       "name": "验证码识别服务（Windows）",
       "author": "hjdhnx",
-      "desc": "OCR 验证码识别 HTTP 服务（上游 Hiram-Wong/captcha-bypass，Rust 重写 + onnx 本地推理，Windows x64）：POST /detect /ocr /rotate /slide 四类验证码接口（内置 OpenAPI 文档），模型随包内置（detect/ocr_pp/ocr_dddd/rotate），默认端口 7788（PORT 环境变量可改）。供源脚本/外部工具识别验证码用。包体 157.2MB 走 GitHub Release 资产分发。需本体 ≥0.9.4（win32 平台键）。",
-      "version": "1.1.2",
+      "desc": "OCR 验证码识别 HTTP 服务（上游 Hiram-Wong/captcha-bypass，Rust 复刻版 FoxNick/captcha-bypass-rs + onnx 本地推理，Windows x64）：POST /detect /ocr /rotate /slide 四类验证码接口（内置 OpenAPI 文档），模型随包内置（detect/ocr_pp/ocr_dddd/rotate），默认端口 7788（PORT 环境变量可改）。供源脚本/外部工具识别验证码用。包体 157.2MB 走 GitHub Release 资产分发。需本体 ≥0.9.4（win32 平台键）。",
+      "version": "1.1.3",
       "type": "import",
       "category": "env",
-      "size": 164825119,
-      "url": "https://github.com/hjdhnx/dsplayer-plugin/releases/download/captcha-bypass-win-1.1.2/captcha-bypass-win-1.1.2.zip",
+      "size": 164792484,
+      "url": "https://github.com/hjdhnx/dsplayer-plugin/releases/download/captcha-bypass-win-1.1.3/captcha-bypass-win-1.1.3.zip",
       "icon": "icons/captcha-bypass.png",
       "tags": [
         "OCR",
         "服务"
       ],
-      "md5": "cb877748f9140e32b90ba4994e18015c",
+      "md5": "93a01ee24f8c0b35e1d0602daf0e054c",
       "minApp": "0.9.4",
-      "changelog": "首发 1.1.2：Windows x64 版 OCR 验证码服务（与 arm64 版同上游同版本）。需 DsPlayer 0.9.4+（PC 插件中心 + win32 平台键）。",
+      "changelog": "v1.1.3：Windows x64 同步 Rust 1.1.3（与 arm64 版同源码同修复：rotate 方向/角度规范化与非法值校验）。",
       "platforms": [
         "win32"
       ]
@@ -1186,6 +1420,7 @@
       "version": "1.9.0",
       "type": "apk",
       "category": "app",
+      "subCategory": "app",
       "pkg": "ru.playsoftware.j2meloader",
       "size": 11291311,
       "url": "packages/j2me-loader-1.9.0.apk",
@@ -1214,6 +1449,7 @@
       "version": "1.5.1",
       "type": "apk",
       "category": "app",
+      "subCategory": "app",
       "pkg": "nostalgia.appnes",
       "size": 4127932,
       "url": "packages/nostalgia-nes-1.5.1.apk",
@@ -1241,6 +1477,7 @@
       "version": "1.5.56",
       "type": "apk",
       "category": "app",
+      "subCategory": "app",
       "pkg": "com.explusalpha.NesEmu",
       "size": 4142718,
       "url": "packages/nesemu-cn-1.5.56.apk",
@@ -1269,6 +1506,7 @@
       "version": "0.87.1",
       "type": "apk",
       "category": "app",
+      "subCategory": "app",
       "pkg": "ru.woesss.j2meloader",
       "size": 10202187,
       "url": "packages/jl-mod-0.87.1-universal.apk",
@@ -1297,6 +1535,7 @@
       "version": "1.17.0",
       "type": "apk",
       "category": "app",
+      "subCategory": "app",
       "pkg": "com.swordfish.lemuroid",
       "size": 11985230,
       "url": "packages/lemuroid-1.17.0.apk",
@@ -1325,6 +1564,7 @@
       "version": "1.0.0",
       "type": "source",
       "category": "app",
+      "subCategory": "resource",
       "size": 36618731,
       "url": "packages/nes-games-1.0.0.zip",
       "icon": "icons/nes-games.png",
@@ -1348,6 +1588,7 @@
       "version": "1.0.0",
       "type": "source",
       "category": "app",
+      "subCategory": "resource",
       "size": 16977345,
       "url": "packages/j2me-games-1.0.0.zip",
       "icon": "icons/j2me-games.png",
@@ -1367,14 +1608,15 @@
       "id": "iptv-service",
       "name": "iPTV 直播源管理服务",
       "author": "akiralereal",
-      "desc": "自托管 IPTV 直播源聚合与分发服务（来源 github.com/akiralereal/iptv v5.4.1，GPL-3.0，源码与修改说明见包内 SOURCE-NOTICE.txt）。聚合 80 个抓取模块（央卫视/省市县台/咪咕/海外/广播）+ 自定义订阅，统一输出 m3u / txt / XMLTV 节目单，自带 Web 管理台与网页播放器。本版为单文件 bundle 形态（零 node_modules），图片重压（台标 18MB→3.2MB、品牌图 1.7MB→0.1MB），并裁掉上游自带的三条运营教程短片（订阅里不再有「公告」分组）。⚠️ 首次启动需抓取全部频道并生成节目单，约 1~2 分钟；此期间打开管理台会提示「正在首次抓取电视频道，请稍后刷新」（HTTP 503），抓取完成后自动恢复，不是故障。安装后自动创建「iPTV 直播源管理」服务并自启（需先装 nodejs 运行时插件）；稳定后管理台 http://127.0.0.1:1905/admin 、播放器订阅填 http://127.0.0.1:1905/interface.m3u 、节目单填 http://127.0.0.1:1905/playback.xml 。默认游客模式（咪咕 540p），管理台填免费账号可 720p。数据写入 server/node/iptv-data（覆盖更新不丢）。网页抓取类频道需自行装 puppeteer + Chromium，本包已裁剪。",
-      "version": "1.1.1",
+      "desc": "自托管 IPTV 直播源聚合与分发服务（来源 github.com/akiralereal/iptv v5.23.0，GPL-3.0，源码与修改说明见包内 SOURCE-NOTICE.txt）。聚合 80+ 抓取模块（央卫视/省市县台/咪咕/海外/广播）+ 自定义订阅，统一输出 m3u / txt / XMLTV 节目单，自带 Web 管理台与网页播放器。本版为单文件 bundle 形态（零 node_modules），图片重压（台标 18MB→3.2MB、品牌图 1.7MB→0.1MB），并裁掉上游自带的三条运营教程短片（订阅里不再有「公告」分组）。⚠️ 首次启动需抓取全部频道并生成节目单，约 1~2 分钟；此期间打开管理台会提示「正在首次抓取电视频道，请稍后刷新」（HTTP 503），抓取完成后自动恢复，不是故障。安装后自动创建「iPTV 直播源管理」服务并自启（需先装 nodejs 运行时插件）；稳定后管理台 http://127.0.0.1:1905/admin 、播放器订阅填 http://127.0.0.1:1905/interface.m3u 、节目单填 http://127.0.0.1:1905/playback.xml 。默认游客模式（咪咕 540p），管理台填免费账号可 720p。数据写入 server/node/iptv-data（覆盖更新不丢）。网页抓取类频道需自行装 puppeteer + Chromium，本包已裁剪。",
+      "version": "1.2.0",
       "type": "server",
       "category": "app",
-      "url": "packages/iptv-1.1.1.zip",
-      "size": 5743793,
-      "md5": "b25ef39901cdbfd18aff87b23ef6bf03",
-      "changelog": "v1.1.1：修正首轮抓取窗口的误导性报错。真机实测冷启动要点完「抓外部源→抓 600+ 模块频道→台标预取→EPG→生成 5.6MB 节目单」才落地 interface.txt，约 90 秒；此前该窗口内访问 Web 会看到「获取失败」+ 红色 ENOENT 堆栈，极易误判为插件损坏。现在：①文件尚未生成（ENOENT）时返回 HTTP 503 + 「正在首次抓取电视频道（约 1~2 分钟），请稍后刷新本页」+ Retry-After: 60，日志降为一行黄色提示；②真正的 IO/权限错误仍保留原红色日志与堆栈（不被安慰文案盖住）。实测：空数据目录启动 → / 返回 503 友好提示 → 抓取完成后自动 200（217KB）。其余同 1.1.0（上游 5.4.1、puppeteer 懒加载、裁公告短片、图片重压）。",
+      "subCategory": "resource",
+      "url": "packages/iptv-1.2.0.zip",
+      "size": 5813973,
+      "md5": "696563c99c67e32303a03804f6c41d81",
+      "changelog": "v1.2.0：上游 5.4.1 → 5.23.0（跨 19 个 minor，新增/重写大量抓取模块、EPG 与播放器能力）。重新 bundle（esbuild 2.2MB，零 node_modules）+ 打包适配补齐：puppeteer 懒加载、公告短片裁剪、首轮抓取 503 友好提示三项补丁重放；5.23.0 新增播放器页沙箱 Worker（utils/playerPageSandboxWorker.js 随包铺放）与虎牙 remux.py / 央视频 cast 多文件等散装资源补齐白名单；台标重压 18→3.2MB；隔离冒烟通过（/admin 200、/player 200、首轮抓取后 /interface.m3u 425KB 与 /playback.xml 7.3MB 均 200）。",
       "tags": [
         "服务",
         "直播",
@@ -1395,6 +1637,7 @@
       "version": "13.6.0.r1086.2650830c",
       "type": "apk",
       "category": "app",
+      "subCategory": "app",
       "pkg": "moe.shizuku.privileged.api",
       "size": 2571773,
       "url": "packages/shizuku-13.6.0.apk",
@@ -1424,6 +1667,7 @@
       "version": "1.6",
       "type": "apk",
       "category": "app",
+      "subCategory": "app",
       "pkg": "com.eynnzerr.telemetrycleaner",
       "size": 6497813,
       "url": "packages/telemetrycleaner-1.6.apk",
@@ -1443,6 +1687,85 @@
       ],
       "platforms": [
         "android"
+      ]
+    },
+    {
+      "id": "idroid",
+      "name": "iDroid（Android 上跑 iOS）",
+      "author": "tiann",
+      "desc": "在 Android 上原生运行未修改的 iOS 系统（独立桌面应用，GPL-3.0 开源）：无需 Root、无需刷机、无 CPU 模拟——内置 ikernel 替代 XNU 内核，直接在手机 arm64 CPU 上运行 iOS 代码；Metal 经 Vulkan 硬件加速（最高 120FPS），支持全屏触摸/手势/音量键/声音、网络访问、安装未加密 .ipa 应用（分享或「Install in iOS」打开）。⚠️ 开发中（WIP），设备 GPU 不受支持时不会启动（可在引导页底部选择 CPU 渲染，较慢）；应用本身不含 Apple 软件，首次启动从 Apple 服务器下载固件到本机（需联网）。与 DsPlayer 无进程耦合，纯第三方应用直装（声明 pkg 包名，可感知系统侧卸载）。需 Android 8+；仅 arm64-v8a；包体 30.5MB 走 packages/ 常规分发。",
+      "version": "0.10",
+      "type": "apk",
+      "category": "app",
+      "subCategory": "app",
+      "pkg": "dev.idroid.panel",
+      "size": 30525061,
+      "url": "packages/idroid-0.10.apk",
+      "icon": "icons/idroid.png",
+      "tags": [
+        "工具",
+        "应用"
+      ],
+      "md5": "1047de58c6d98f1f999618cbfb3dc1a5",
+      "changelog": "首录：iDroid 0.10（versionCode 961，包名 dev.idroid.panel，上游 tiann/iDroid，GPL-3.0 允许再分发、源码见上游仓库）。仅 arm64-v8a，minSdk 26（Android 8+）/ targetSdk 37；包体 30.5MB 走 packages/ 常规分发；sha256 与上游 Release 资产 digest 一致（fe09ed67…598c）。",
+      "platforms": [
+        "android"
+      ],
+      "abis": [
+        "arm64-v8a"
+      ]
+    },
+    {
+      "id": "dsh-go",
+      "name": "DSH Go（DeepSeek Harness 客户端）",
+      "author": "ccch1mneyyy",
+      "desc": "DeepSeek Harness 的移动端社区客户端（独立桌面应用，AGPL-3.0 开源）：手机本机运行 DSH，也能远程遥控你的电脑；支持 DSH / Claude Code / Codex / Antigravity / Gemini CLI / OpenCode / Qwen Code / Goose / Pi 及自定义 ACP 智能体；模型通道统一配置 API Key 或经 SSH 连接远机。2.1.0 新增 Agent Hive 蜂巢/蜂群多 Agent 协同（同机/跨手机与多台电脑协作、任务板/独立思考/权限与审批队列）与 Windows 桌面端。与 DsPlayer 无进程耦合，纯第三方应用直装（声明 pkg 包名，可感知系统侧卸载）。需 Android 8+；仅 arm64-v8a；包体 275MB 走 GitHub Release 资产分发。",
+      "version": "2.1.0",
+      "type": "apk",
+      "category": "app",
+      "subCategory": "app",
+      "pkg": "io.github.ccch1mneyyy.dsh_app",
+      "size": 288475392,
+      "url": "https://github.com/hjdhnx/dsplayer-plugin/releases/download/dsh-go-2.1.0/dsh-go-2.1.0-arm64.apk",
+      "icon": "icons/dsh-go.png",
+      "tags": [
+        "AI",
+        "应用"
+      ],
+      "md5": "ed019930ca9dcb01e4693d5a115b7431",
+      "changelog": "首录：DSH Go 2.1.0（versionCode 12171406，包名 io.github.ccch1mneyyy.dsh_app，上游 ccch1mneyyy/dsh-Go，AGPL-3.0 允许再分发、源码见上游仓库）。仅 arm64-v8a，minSdk 26（Android 8+）/ targetSdk 28；原样收录官方 Release 资产（sha256 a816d466…b188 与上游 digest 一致）；包体 275MB（低于 Release 上限）走 Release 资产分发。",
+      "platforms": [
+        "android"
+      ],
+      "abis": [
+        "arm64-v8a"
+      ]
+    },
+    {
+      "id": "twoyi",
+      "name": "两仪 TWIN（Android 分身手机）",
+      "author": "twoyi",
+      "desc": "在 Android 手机里再开一部独立「分身手机」（虚拟 Android 容器）：约 1 分钟、4GB 空间创建，应用/账号与主手机隔离，可装应用、登录账号或从本机导入应用。新版 TWIN 加入 AI 分身代理——填入任一模型服务商 API Key（需支持工具调用）后，一句话让分身在自己的手机里打开应用、点按、输入、跑完流程；危险操作先询问，可随时点「我来」接手，任务以画中画跟随不占前台；Android 14+ 且已 ROOT 或在用 Shizuku 时还可切到后台屏，让分身操作本机已有 App。公测版免费下载，64 位 Android 8.1+（仅 arm64-v8a），需联网并自备 API Key。本条目直接指向官网直链（不搬运本仓）；包体 221MB。",
+      "version": "0.7.5-11131322",
+      "type": "apk",
+      "category": "app",
+      "subCategory": "app",
+      "pkg": "io.twoyi",
+      "size": 221241766,
+      "url": "https://dl.twoyi.ai/twoyi_0.7.5-11131322.apk",
+      "icon": "icons/twoyi.png",
+      "tags": [
+        "工具",
+        "AI",
+        "应用"
+      ],
+      "md5": "24b263d79f33d5a51766c967fbcf9eef",
+      "changelog": "首录：两仪 Twoyi Android 0.7.5-11131322（versionCode 10375，包名 io.twoyi，官网 twoyi.ai 下载页 302 → dl.twoyi.ai 直链，不搬运本仓 Release）。仅 arm64-v8a，minSdk 27（Android 8.1+）/ targetSdk 36；包体 221MB；md5/sha256 入库时锁定（sha256 86ed3afa…f4e）。公测版；AI 功能需自备支持工具调用的模型 API Key。",
+      "platforms": [
+        "android"
+      ],
+      "abis": [
+        "arm64-v8a"
       ]
     }
   ]
